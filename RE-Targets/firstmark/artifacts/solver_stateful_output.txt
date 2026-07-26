@@ -1,0 +1,26 @@
+
+==========================================
+Testing Model 1: Same core, different constants
+==========================================
+Result: unsat
+UNSAT
+
+==========================================
+Testing Model 2: Rotate-based
+==========================================
+Result: unsat
+UNSAT
+
+==========================================
+Testing Model 3: Multiplication-based
+==========================================
+Result: unsat
+UNSAT
+
+==========================================
+Testing Model 4: Recurrence with rs2 XORed
+==========================================
+Result: unsat
+UNSAT
+
+All tested models (1-4) were UNSATISFIABLE.

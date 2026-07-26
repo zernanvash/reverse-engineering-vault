@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Unconstrained Z3 Array Solver for the_cinder_engine VM."""
+
+import z3
+from pwn import ELF
+
+def main():
+    elf_path = '/home/kaizo/reverse-engineering-vault/RE-Targets/the_cinder_engine/cinder'
+    e = ELF(elf_path)
+    
+    rodata = e.get_section_by_name('.rodata')
+    rom_bytes = e.read(rodata['sh_addr'] + (0xe80 - rodata['sh_offset']), 0x131e)
+    
+    print(f"Loaded ROM bytecode: {len(rom_bytes)} bytes")
+    
+    s = z3.Solver()
+    s.set("timeout", 180000)
+    
+    # S-Box Array table
+    sbox_table = rom_bytes[0x10c4 : 0x10c4 + 256]
+    sbox = z3.Array('sbox', z3.BitVecSort(8), z3.BitVecSort(8))
+    for idx, val in enumerate(sbox_table):
+        s.add(sbox[idx] == val)
+        
+    # 32 symbolic input bytes (completely unconstrained 8-bit vectors)
+    input_syms = [z3.BitVec(f"flag_{i}", 8) for i in range(32)]
+    
+    regs = [z3.BitVecVal(0, 32) for _ in range(16)]
+    mem = [z3.BitVecVal(0, 8) for _ in range(256)]
+    
+    bVar10 = False
+    in_idx = 0
+    pc = 0
+    step_count = 0
+    
+    print("Tracing symbolic execution using Z3 Array for S-Box...")
+    
+    while pc < len(rom_bytes):
+        step_count += 1
+        
+        if pc == 0x1094:
+            print(f"Reached validation check at PC=0x1094 after {step_count} steps!")
+            s.add(regs[11] == 0)
+            break
+            
+        b0 = rom_bytes[pc]
+        b1 = rom_bytes[pc + 1]
+        b2 = rom_bytes[pc + 2]
+        op = rom_bytes[pc + 3]
+        
+        imm16 = b0 | (b1 << 8)
+        simm16 = imm16 - 0x10000 if (b1 & 0x80) else imm16
+            
+        rD = (b2 >> 4) & 0xf
+        rA = b2 & 0xf
+        rB = b0 & 0xf
+        
+        if op == 0x00: # HALT
+            break
+        elif op == 0x11: # MOV rD, rA
+            regs[rD] = regs[rA]
+        elif op == 0x3a: # MOVI rD, imm16
+            regs[rD] = z3.BitVecVal(imm16, 32)
+        elif op == 0x7c: # ADD rD, rA, rB
+            regs[rD] = regs[rA] + regs[rB]
+            bVar10 = False
+        elif op == 0x7d: # SUB rD, rA, rB
+            regs[rD] = regs[rA] - regs[rB]
+            bVar10 = False
+        elif op == 0x80: # ADDI rD, rA, imm16
+            regs[rD] = regs[rA] + z3.BitVecVal(imm16, 32)
+            bVar10 = False
+        elif op == 0x2b: # SHL
+            shift = (b0 & 0x1f)
+            regs[rD] = regs[rA] << shift
+            bVar10 = False
+        elif op == 0x2c: # SHR
+            shift = (b0 & 0x1f)
+            regs[rD] = z3.LShR(regs[rA], shift)
+            bVar10 = False
+        elif op == 0x29: # RORI
+            rot = (-imm16) & 0x1f
+            regs[rD] = z3.RotateRight(regs[rA], rot)
+            bVar10 = False
+        elif op == 0x2a: # ROR
+            rot = regs[rB] & 0x1f
+            s_rot = z3.simplify(rot)
+            if z3.is_bv_value(s_rot):
+                regs[rD] = z3.RotateRight(regs[rA], s_rot.as_long())
+            else:
+                regs[rD] = z3.RotateRight(regs[rA], rot)
+            bVar10 = False
+        elif op == 0x52: # XOR
+            regs[rD] = regs[rA] ^ regs[rB]
+            bVar10 = False
+        elif op == 0x53: # AND
+            regs[rD] = regs[rA] & regs[rB]
+            bVar10 = False
+        elif op == 0x54: # OR
+            regs[rD] = regs[rA] | regs[rB]
+            bVar10 = False
+        elif op == 0x6b: # MUL
+            regs[rD] = regs[rA] * regs[rB]
+            bVar10 = False
+        elif op == 0x90: # CMP_EQ
+            diff = z3.simplify(regs[rA] - regs[rB])
+            if z3.is_bv_value(diff):
+                bVar10 = (diff.as_long() == 0)
+            else:
+                bVar10 = False
+        elif op == 0xa0: # JMP
+            pc = pc + 4 + simm16
+            continue
+        elif op == 0xa1: # JNZ
+            if bVar10:
+                pc = pc + 4 + simm16
+                continue
+        elif op == 0xa2: # JZ
+            if not bVar10:
+                pc = pc + 4 + simm16
+                continue
+        elif op == 0xc4: # LOADB
+            addr_expr = z3.simplify((regs[rA] + imm16) & 0xff)
+            if z3.is_bv_value(addr_expr):
+                regs[rD] = z3.ZeroExt(24, mem[addr_expr.as_long()])
+            else:
+                break
+        elif op == 0xc5: # STOREB
+            addr_expr = z3.simplify((regs[rA] + imm16) & 0xff)
+            val = z3.Extract(7, 0, regs[rD])
+            if z3.is_bv_value(addr_expr):
+                mem[addr_expr.as_long()] = val
+            else:
+                break
+        elif op == 0xc6: # READ_ROM
+            base_addr = z3.simplify(regs[rA] + imm16)
+            if z3.is_bv_value(base_addr):
+                idx = base_addr.as_long() % len(rom_bytes)
+                regs[rD] = z3.BitVecVal(rom_bytes[idx], 32)
+            else:
+                idx_8 = z3.Extract(7, 0, regs[rA])
+                regs[rD] = z3.ZeroExt(24, sbox[idx_8])
+        elif op == 0xe0: # IN_BYTE
+            if in_idx < 32:
+                regs[rD] = z3.ZeroExt(24, input_syms[in_idx])
+                in_idx += 1
+            else:
+                regs[rD] = z3.BitVecVal(0, 32)
+        elif op == 0xe1: # OUT_BYTE
+            pass
+            
+        pc += 4
+
+    print("Solving Z3 system for the_cinder_engine flag...")
+    if s.check() == z3.sat:
+        m = s.model()
+        raw_flag = bytes([m.eval(input_syms[i]).as_long() for i in range(32)])
+        print("\n==========================================")
+        print(f"SUCCESS! RAW FLAG BYTES: {raw_flag}")
+        try:
+            print(f"ASCII FLAG: {raw_flag.decode('ascii')}")
+        except Exception:
+            pass
+        print("==========================================")
+        with open('/home/kaizo/reverse-engineering-vault/RE-Targets/the_cinder_engine/flag.txt', 'wb') as f:
+            f.write(raw_flag)
+    else:
+        print("Z3 solver returned UNSAT!")
+
+if __name__ == "__main__":
+    main()

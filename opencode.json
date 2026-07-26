@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "plan",
+  "instructions": ["AGENTS.md"],
+  "agent": {
+    "plan": {
+      "model": "openai/gpt-5.6-sol",
+      "description": "Read-only planning orchestrator. Triages binaries, gathers GhidraMCP evidence, generates ranked approaches. Never executes binaries or runs solvers.",
+      "permission": {
+        "edit": {
+          "RE-Targets/**": "allow"
+        },
+        "bash": {
+          "*": "allow"
+        }
+      }
+    },
+    "build": {
+      "model": "opencode/deepseek-v4-flash-free",
+      "description": "Build orchestrator. Executes approaches by delegating implementation to agy/Gemini, then reviews and verifies results independently.",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow"
+        }
+      }
+    }
+  }
+}
