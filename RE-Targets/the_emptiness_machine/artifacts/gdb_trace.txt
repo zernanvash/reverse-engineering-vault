@@ -1,0 +1,11 @@
+[32mGEF[0m for linux ready, type `[4m[33mgef[24m[0m' to start, `[4m[35mgef config[24m[0m' to configure
+[1m[32m93[0m commands loaded and [1m[34m5[0m functions added for GDB [1m[33m15.1[0m in 0.01ms using Python engine [1m[31m3.12[0m
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+All types matching regular expression "_IO":
+
+/home/kaizo/reverse-engineering-vault/RE-Targets/the_emptiness_machine/artifacts/gdb_cmd.gdb:6: Error in sourced command file:
+No struct type named _IO_FILE_complete.

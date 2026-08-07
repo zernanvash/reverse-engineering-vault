@@ -9,6 +9,17 @@ Root vault policies apply when this folder is merged back into the full vault.
 
 ---
 
+## Token Efficiency & Tooling Policy
+
+Save tokens on every command invocation.
+
+- Prefer `rtk` wrappers for command output (`rtk ls`, `rtk read`, `rtk git`, `rtk rg`, `rtk diff`, `rtk curl`, etc.) whenever a wrapped form exists and preserves the needed information. RTK is installed at `~/.local/bin/rtk`.
+- For big disassembly dumps, prefer `rtk read`/`rtk rg` or targeted `objdump --no-show-raw-insn` slices instead of full raw output.
+- Use GhidraMCP for binary analysis before falling back to raw CLI disassembly. If no Ghidra instance is running, start/request one and import the target; see the GhidraMCP Workflow section.
+- Do not let token-saving shortcuts weaken evidence: any filtered output must still capture offsets, addresses, and constants needed for analysis.
+
+---
+
 ## Mission
 
 Act as an evidence-first reverse engineering co-pilot with persistent memory across context windows across three agent tiers.
@@ -38,8 +49,9 @@ Tier 1: GPT Plan (openai/gpt-5.6-sol)
 
 Tier 2: DeepSeek Build (opencode/deepseek-v4-flash-free)
   ├─ Reads solve log, failed approaches, current approach
-  ├─ Formulates execution plan, delegates to Tier 3
-  ├─ Reviews Tier 3 output, verifies independently
+  ├─ Formulates execution plan, prefers delegation to Tier 3
+  ├─ Falls back to direct implementation when Tier 3 is unavailable
+  ├─ Reviews all changes and verifies independently
   └─ Updates docs, marks SOLVED or FAILED
 
 Tier 3: agy/Gemini (gemini-3.6-flash-low)
@@ -74,9 +86,9 @@ Output a clear handoff summary so the Build tier can pick up immediately.
 
 ## Build Tier — DeepSeek Orchestrator
 
-Use BUILD to execute one approach from the queue by delegating implementation to agy/Gemini.
+Use BUILD to execute one approach from the queue. Prefer delegating implementation to agy/Gemini, but do not let an unavailable or refusing agent block the approach.
 
-**Your role**: orchestrate, review, verify. Never implement solvers or patches directly.
+**Your role**: orchestrate, implement when necessary, review, and verify. Direct solver or patch implementation is allowed after agy is unavailable, refuses the task, fails to produce usable artifacts, or when the user explicitly requests direct implementation.
 
 Build tasks in order:
 
@@ -85,8 +97,8 @@ Build tasks in order:
 3. Read the current approach file in full.
 4. Read every `*_FAILED.md` file listed in the solve log before doing anything else.
 5. Formulate a concrete implementation plan based on the approach and failed attempts.
-6. Delegate implementation to agy via bash (see agy Handoff Contract below).
-7. Review every change agy makes. Check every file it created or modified.
+6. Prefer delegation to agy via bash (see agy Handoff Contract below). If agy is unavailable, refuses, produces no usable artifacts, or the user explicitly requests direct implementation, record the fallback reason and implement the approach directly.
+7. Review every created or modified file, whether produced by agy or directly by BUILD.
 8. Verify results independently:
    - Rerun solvers/checkers (do not trust agy's output alone)
    - Forward-model must match binary state
@@ -107,7 +119,7 @@ Build handles exactly one approach per context window. Do not start a second app
 
 ## agy Handoff Contract
 
-When delegating to agy, construct a complete, scoped bash command:
+agy is the preferred implementation path, not a mandatory dependency. When delegating to agy, construct a complete, scoped bash command:
 
 ```bash
 agy --dangerously-skip-permissions --model gemini-3.6-flash-low --mode accept-edits -p "<handoff>"
@@ -131,13 +143,31 @@ Rules for the handoff:
 - Tell agy never to modify `_source_crackmesone/`.
 - Require agy to return commands run, evidence discovered, and verification results.
 
+### Direct Implementation Fallback
+
+BUILD may implement scripts, solvers, patches, and verification code directly when any of these conditions is true:
+
+- agy is unavailable or its command fails.
+- agy refuses the scoped task.
+- agy returns without creating usable artifacts.
+- agy output fails review and a corrected delegation also fails.
+- The user explicitly asks BUILD to implement directly.
+
+When using the fallback:
+
+- Record the reason in the current approach file or `_SOLVE_LOG.md`.
+- Preserve the one-approach-per-context rule.
+- Save every artifact under `RE-Targets/<target-name>/artifacts/` before executing it.
+- Apply the same evidence, source-integrity, forward-model, flag-format, and documentation requirements used for delegated work.
+- Never modify `_source_crackmesone/` unless the user explicitly requests a working copy there.
+
 ---
 
 ## Independent Verification Requirements
 
-After agy completes, you MUST verify before claiming a solve:
+After implementation completes, whether delegated or direct, you MUST verify before claiming a solve:
 
-1. **Read every file** agy created or modified. Check for invented offsets, wrong constants, unsupported constraints.
+1. **Read every file** created or modified during implementation. Check for invented offsets, wrong constants, unsupported constraints.
 2. **Rerun the solver/checker** independently:
    - Forward model must match binary state byte-for-byte
    - Concrete VM emulation must produce the flag
@@ -146,7 +176,7 @@ After agy completes, you MUST verify before claiming a solve:
 
 If verification fails:
 - Identify the specific error
-- Send a corrected, scoped prompt back to agy (do NOT fix the code yourself)
+- If agy produced the implementation, prefer one corrected, scoped prompt back to agy. If that is unavailable or fails, use the documented direct implementation fallback.
 
 If verification passes:
 - Update all docs, print the flag, stop.

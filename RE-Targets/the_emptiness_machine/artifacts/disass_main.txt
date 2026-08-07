@@ -1,0 +1,41 @@
+[32mGEF[0m for linux ready, type `[4m[33mgef[24m[0m' to start, `[4m[35mgef config[24m[0m' to configure
+[1m[32m93[0m commands loaded and [1m[34m5[0m functions added for GDB [1m[33m15.1[0m in 0.01ms using Python engine [1m[31m3.12[0m
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Breakpoint 1 at 0x11b1
+  ⠀⠀⣿⠲⠤⣀⡀
+  ⠀⣸⡏⠀⠀⠀⠉⠳⢄⡀
+  ⠀⣿⠀⠀⠀⠀⠀⠀⠀⠉⠲⣄
+  ⢰⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠲⣄⠀⠀⠀⡰⠋⢙⣿⣦⡀
+  ⠸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣙⣦⣮⣤⡀⣸⣿⣿⣿⣆
+  ⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⠀⣿⢟⣫⠟⠋
+  ⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣷⣷⣿⡁
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⢹⣿⣿⣧⣿⣿⣆⡹⣖⡀
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⣿⣤⣿⣿⣿⡟⠹⣿⣿⣿⣿⣷⡀
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣧⣴⣿⣿⣿⣿⠏⢧
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠈⢳⡀
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡏⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⢳
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠸⣿⣿⣿⣿⣿⣿⣿⣿⠏
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⣿⣿⣿⣿⣿⣿⣿⣿
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡇⢠⣿⣿⣿⣿⣿⣿⣿⣿
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⢸⣿⣿⣿⣿⣿⣿⣿⣿
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣼⢸⣿⣿⣿⣿⣿⣿⣿⣿
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⢸⣿⣿⣿⣿⣿⣿⣿⣿⡄
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⡇
+  ⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇
+  ⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+  ⠀⠀⠀⠀⠀⠀⠀⠛⠻⠿⣿⣿⣿⡿⠿⠿⠿⠿⠿⢿⣿⣿⠏
+
+[𝘚𝘶𝘣𝘥𝘶𝘦𝘥 𝘝𝘰𝘪𝘤𝘦]: 𝘓𝘦𝘵 𝘺𝘰𝘶 𝘤𝘶𝘵 𝘮𝘦 𝘰𝘱𝘦𝘯... 𝘑𝘶𝘴𝘵 𝘵𝘰 𝘸𝘢𝘵𝘤𝘩 𝘮𝘦 𝘣𝘭𝘦𝘦𝘥..🩸🩸
+
+Rin's interaction: 
+[𝘚𝘶𝘣𝘥𝘶𝘦𝘥 𝘝𝘰𝘪𝘤𝘦]: 𝘎𝘢𝘷𝘦 𝘶𝘱 𝘸𝘩𝘰 𝘐 𝘢𝘮 𝘧𝘰𝘳 𝘸𝘩𝘰 𝘺𝘰𝘶 𝘸𝘢𝘯𝘵𝘦𝘥 𝘮𝘦 𝘵𝘰 𝘣𝘦..
+
+Rin's interaction: 
+--- STDERR ---
+/home/kaizo/reverse-engineering-vault/RE-Targets/the_emptiness_machine/artifacts/disass_main.gdb:9: Error in sourced command file:
+During startup program exited with code 255.

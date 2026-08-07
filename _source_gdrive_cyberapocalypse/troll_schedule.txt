@@ -1,0 +1,13 @@
+total = 0
+
+for c in convoy:
+    closest = 221
+    for g in gates:
+        if c <= g:
+            temp = g - c
+            if closest > temp:
+                closest = temp
+                p = gates.index(g)
+    gates.pop(p)
+    total += closest
+print(total)

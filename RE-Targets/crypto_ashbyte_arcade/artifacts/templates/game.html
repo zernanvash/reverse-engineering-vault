@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minimal Retro Arcade</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    body, button, pre, textarea { font-family: "Consolas", "Courier New", "Lucida Console", Monaco, monospace; }
+    h1, h2, .eyebrow, button { letter-spacing: 0.08em; }
+    h1 { text-transform: uppercase; }
+    .scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .scorebox { border: 1px solid #123044; background: rgba(18,48,68,.28); padding: 8px; }
+    .scorebox span { display: block; color: #8fb7c5; font-size: 11px; text-transform: uppercase; }
+    .scorebox b { display: block; color: #ffb000; font-size: 18px; margin-top: 3px; }
+    .fineprint { color: #7c9aaa; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="crt">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">1989 cabinet boot</p>
+        <h1>Minimal Retro Arcade</h1>
+        <p>Grab relic chips, dodge the sentries, and keep the machine alive as long as you can.</p>
+      </div>
+      <button id="startBtn">Insert Coin</button>
+    </section>
+
+    <section class="layout">
+      <canvas id="screen" width="640" height="480"></canvas>
+      <aside class="panel">
+        <h2>Cabinet</h2>
+        <div class="scoreboard">
+          <div class="scorebox"><span>Lives</span><b id="lives">0</b></div>
+          <div class="scorebox"><span>Chips</span><b id="chips">0</b></div>
+          <div class="scorebox"><span>Wave</span><b id="wave">1</b></div>
+          <div class="scorebox"><span>Score</span><b id="scoreBox">0</b></div>
+        </div>
+        <pre id="stateHex">NO SIGNAL</pre>
+
+        <h2>Restore Tape</h2>
+        <textarea id="lastTape" spellcheck="false" placeholder="paste tape hex here"></textarea>
+        <button id="loadBtn">Load Tape</button>
+        <p id="status" class="status">Press Insert Coin.</p>
+        <p class="fineprint">Controls: arrows or WASD. Hold Shift for fine movement.</p>
+      </aside>
+    </section>
+
+    <section class="panel wide">
+      <h2>Crash Recorder</h2>
+      <p class="mini">When your runner crashes, the cabinet punches one restore tape and prints it here.</p>
+      <div id="deathLog" class="death-log"><div class="empty">No tapes printed.</div></div>
+    </section>
+  </main>
+  <script src="/static/game.js"></script>
+</body>
+</html>
