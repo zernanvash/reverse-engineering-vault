@@ -104,8 +104,39 @@ Access the Python command line at the bottom of the screen. Useful commands:
 
 ---
 
+## 6. IDASQL & libxsql Integration
+
+[IDASQL](idasql/README.md) exposes IDA Pro database internals (functions, xrefs, strings, decompilation, types, disassembly) as live SQLite virtual tables using the [libxsql](libxsql/README.md) engine.
+
+### Headless CLI Execution
+Query an IDA database (`.idb` / `.i64`) directly from terminal or scripts:
+```bash
+# Query functions over 500 bytes
+idasql -s sample.i64 -q "SELECT addr, name, size FROM funcs WHERE size > 500 ORDER BY size DESC"
+
+# Interactive REPL session
+idasql -s sample.i64 -i
+```
+
+### IDA Pro GUI Plugin
+Select `idasql>` from IDA Pro's bottom CLI dropdown (or `Alt+F7`) to run live SQL queries:
+```sql
+-- Search functions
+SELECT name, hex(addr) FROM funcs WHERE name LIKE '%crypto%';
+
+-- Update function name & local variable annotations directly via SQL
+UPDATE funcs SET name = 'decrypt_payload' WHERE addr = 0x401500;
+UPDATE decomp_lvars SET name = 'cipher_buf' WHERE local_id = '0x401500:var_10';
+```
+
+See [SQL Binary Querying Cheat Sheet](SQL%20Binary%20Querying%20Cheat%20Sheet.md) for full SQL table schemas and advanced queries.
+
+---
+
 ## Related Links
 * [Reverse Engineering Playbook](../Reverse%20Engineering%20Playbook.md)
+* [SQL Binary Querying Cheat Sheet](SQL%20Binary%20Querying%20Cheat%20Sheet.md)
 * [Ghidra Cheat Sheet](Ghidra%20Cheat%20Sheet.md)
 * [x64dbg Cheat Sheet](x64dbg%20Cheat%20Sheet.md)
 * [GDB Cheat Sheet](GDB%20Cheat%20Sheet.md)
+

@@ -1,0 +1,506 @@
+
+RE-Targets/vm_css/artifacts/memory.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000 <.data>:
+   0:	cc                   	int3
+   1:	90                   	nop
+   2:	90                   	nop
+   3:	90                   	nop
+   4:	90                   	nop
+   5:	90                   	nop
+   6:	90                   	nop
+   7:	90                   	nop
+   8:	90                   	nop
+   9:	90                   	nop
+   a:	90                   	nop
+   b:	90                   	nop
+   c:	90                   	nop
+   d:	90                   	nop
+   e:	90                   	nop
+   f:	90                   	nop
+  10:	90                   	nop
+  11:	90                   	nop
+  12:	90                   	nop
+  13:	90                   	nop
+  14:	90                   	nop
+  15:	90                   	nop
+  16:	90                   	nop
+  17:	90                   	nop
+  18:	90                   	nop
+  19:	90                   	nop
+  1a:	90                   	nop
+  1b:	90                   	nop
+  1c:	90                   	nop
+  1d:	90                   	nop
+  1e:	90                   	nop
+  1f:	90                   	nop
+  20:	90                   	nop
+  21:	90                   	nop
+  22:	90                   	nop
+  23:	90                   	nop
+  24:	90                   	nop
+  25:	90                   	nop
+  26:	90                   	nop
+  27:	90                   	nop
+  28:	90                   	nop
+  29:	90                   	nop
+  2a:	90                   	nop
+  2b:	90                   	nop
+  2c:	90                   	nop
+  2d:	90                   	nop
+  2e:	90                   	nop
+  2f:	90                   	nop
+  30:	90                   	nop
+  31:	90                   	nop
+  32:	90                   	nop
+  33:	90                   	nop
+  34:	90                   	nop
+  35:	90                   	nop
+  36:	90                   	nop
+  37:	90                   	nop
+  38:	90                   	nop
+  39:	90                   	nop
+  3a:	90                   	nop
+  3b:	90                   	nop
+  3c:	90                   	nop
+  3d:	90                   	nop
+  3e:	90                   	nop
+  3f:	90                   	nop
+  40:	90                   	nop
+  41:	90                   	nop
+  42:	90                   	nop
+  43:	90                   	nop
+  44:	90                   	nop
+  45:	90                   	nop
+  46:	90                   	nop
+  47:	90                   	nop
+  48:	90                   	nop
+  49:	90                   	nop
+  4a:	90                   	nop
+  4b:	90                   	nop
+  4c:	90                   	nop
+  4d:	90                   	nop
+  4e:	90                   	nop
+  4f:	90                   	nop
+  50:	90                   	nop
+  51:	90                   	nop
+  52:	90                   	nop
+  53:	90                   	nop
+  54:	90                   	nop
+  55:	90                   	nop
+  56:	90                   	nop
+  57:	90                   	nop
+  58:	90                   	nop
+  59:	90                   	nop
+  5a:	90                   	nop
+  5b:	90                   	nop
+  5c:	90                   	nop
+  5d:	90                   	nop
+  5e:	90                   	nop
+  5f:	90                   	nop
+  60:	90                   	nop
+  61:	90                   	nop
+  62:	90                   	nop
+  63:	90                   	nop
+  64:	90                   	nop
+  65:	90                   	nop
+  66:	90                   	nop
+  67:	90                   	nop
+  68:	90                   	nop
+  69:	90                   	nop
+  6a:	90                   	nop
+  6b:	90                   	nop
+  6c:	90                   	nop
+  6d:	90                   	nop
+  6e:	90                   	nop
+  6f:	90                   	nop
+  70:	90                   	nop
+  71:	90                   	nop
+  72:	90                   	nop
+  73:	90                   	nop
+  74:	90                   	nop
+  75:	90                   	nop
+  76:	90                   	nop
+  77:	90                   	nop
+  78:	90                   	nop
+  79:	90                   	nop
+  7a:	90                   	nop
+  7b:	90                   	nop
+  7c:	90                   	nop
+  7d:	90                   	nop
+  7e:	90                   	nop
+  7f:	90                   	nop
+  80:	90                   	nop
+  81:	90                   	nop
+  82:	90                   	nop
+  83:	90                   	nop
+  84:	90                   	nop
+  85:	90                   	nop
+  86:	90                   	nop
+  87:	90                   	nop
+  88:	90                   	nop
+  89:	90                   	nop
+  8a:	90                   	nop
+  8b:	90                   	nop
+  8c:	90                   	nop
+  8d:	90                   	nop
+  8e:	90                   	nop
+  8f:	90                   	nop
+  90:	90                   	nop
+  91:	90                   	nop
+  92:	90                   	nop
+  93:	90                   	nop
+  94:	90                   	nop
+  95:	90                   	nop
+  96:	90                   	nop
+  97:	90                   	nop
+  98:	90                   	nop
+  99:	90                   	nop
+  9a:	90                   	nop
+  9b:	90                   	nop
+  9c:	90                   	nop
+  9d:	90                   	nop
+  9e:	90                   	nop
+  9f:	90                   	nop
+  a0:	90                   	nop
+  a1:	90                   	nop
+  a2:	90                   	nop
+  a3:	90                   	nop
+  a4:	90                   	nop
+  a5:	90                   	nop
+  a6:	90                   	nop
+  a7:	90                   	nop
+  a8:	90                   	nop
+  a9:	90                   	nop
+  aa:	90                   	nop
+  ab:	90                   	nop
+  ac:	90                   	nop
+  ad:	90                   	nop
+  ae:	90                   	nop
+  af:	90                   	nop
+  b0:	90                   	nop
+  b1:	90                   	nop
+  b2:	90                   	nop
+  b3:	90                   	nop
+  b4:	90                   	nop
+  b5:	90                   	nop
+  b6:	90                   	nop
+  b7:	90                   	nop
+  b8:	90                   	nop
+  b9:	90                   	nop
+  ba:	90                   	nop
+  bb:	90                   	nop
+  bc:	90                   	nop
+  bd:	90                   	nop
+  be:	90                   	nop
+  bf:	90                   	nop
+  c0:	90                   	nop
+  c1:	90                   	nop
+  c2:	90                   	nop
+  c3:	90                   	nop
+  c4:	90                   	nop
+  c5:	90                   	nop
+  c6:	90                   	nop
+  c7:	90                   	nop
+  c8:	90                   	nop
+  c9:	90                   	nop
+  ca:	90                   	nop
+  cb:	90                   	nop
+  cc:	90                   	nop
+  cd:	90                   	nop
+  ce:	90                   	nop
+  cf:	90                   	nop
+  d0:	90                   	nop
+  d1:	90                   	nop
+  d2:	90                   	nop
+  d3:	90                   	nop
+  d4:	90                   	nop
+  d5:	90                   	nop
+  d6:	90                   	nop
+  d7:	90                   	nop
+  d8:	90                   	nop
+  d9:	90                   	nop
+  da:	90                   	nop
+  db:	90                   	nop
+  dc:	90                   	nop
+  dd:	90                   	nop
+  de:	90                   	nop
+  df:	90                   	nop
+  e0:	90                   	nop
+  e1:	90                   	nop
+  e2:	90                   	nop
+  e3:	90                   	nop
+  e4:	90                   	nop
+  e5:	90                   	nop
+  e6:	90                   	nop
+  e7:	90                   	nop
+  e8:	90                   	nop
+  e9:	90                   	nop
+  ea:	90                   	nop
+  eb:	90                   	nop
+  ec:	90                   	nop
+  ed:	90                   	nop
+  ee:	90                   	nop
+  ef:	90                   	nop
+  f0:	90                   	nop
+  f1:	90                   	nop
+  f2:	90                   	nop
+  f3:	90                   	nop
+  f4:	90                   	nop
+  f5:	90                   	nop
+  f6:	90                   	nop
+  f7:	90                   	nop
+  f8:	90                   	nop
+  f9:	90                   	nop
+  fa:	90                   	nop
+  fb:	90                   	nop
+  fc:	90                   	nop
+  fd:	90                   	nop
+  fe:	90                   	nop
+  ff:	90                   	nop
+ 100:	56                   	push   %si
+ 101:	57                   	push   %di
+ 102:	55                   	push   %bp
+ 103:	89 e5                	mov    %sp,%bp
+ 105:	83 ec 0e             	sub    $0xe,%sp
+ 108:	b8 ea 02             	mov    $0x2ea,%ax
+ 10b:	50                   	push   %ax
+ 10c:	ff 16 3c 03          	call   *0x33c
+ 110:	b8 f3 02             	mov    $0x2f3,%ax
+ 113:	50                   	push   %ax
+ 114:	ff 16 3c 03          	call   *0x33c
+ 118:	b8 fc 02             	mov    $0x2fc,%ax
+ 11b:	50                   	push   %ax
+ 11c:	ff 16 3e 03          	call   *0x33e
+ 120:	83 c4 06             	add    $0x6,%sp
+ 123:	31 ff                	xor    %di,%di
+ 125:	8b 1e 38 03          	mov    0x338,%bx
+ 129:	c7 07 02 00          	movw   $0x2,(%bx)
+ 12d:	ff 16 3a 03          	call   *0x33a
+ 131:	84 c0                	test   %al,%al
+ 133:	74 24                	je     0x159
+ 135:	8b 1e 38 03          	mov    0x338,%bx
+ 139:	c7 07 00 00          	movw   $0x0,(%bx)
+ 13d:	3c 0a                	cmp    $0xa,%al
+ 13f:	74 1d                	je     0x15e
+ 141:	89 fa                	mov    %di,%dx
+ 143:	42                   	inc    %dx
+ 144:	89 56 f2             	mov    %dx,-0xe(%bp)
+ 147:	89 ee                	mov    %bp,%si
+ 149:	89 fb                	mov    %di,%bx
+ 14b:	88 40 f6             	mov    %al,-0xa(%bx,%si)
+ 14e:	50                   	push   %ax
+ 14f:	ff 16 40 03          	call   *0x340
+ 153:	83 c4 02             	add    $0x2,%sp
+ 156:	8b 7e f2             	mov    -0xe(%bp),%di
+ 159:	83 ff 09             	cmp    $0x9,%di
+ 15c:	7e c7                	jle    0x125
+ 15e:	b0 0a                	mov    $0xa,%al
+ 160:	50                   	push   %ax
+ 161:	ff 16 40 03          	call   *0x340
+ 165:	83 c4 02             	add    $0x2,%sp
+ 168:	83 ff 08             	cmp    $0x8,%di
+ 16b:	8b 36 3c 03          	mov    0x33c,%si
+ 16f:	7e 03                	jle    0x174
+ 171:	e9 5d 01             	jmp    0x2d1
+ 174:	f7 c7 01 00          	test   $0x1,%di
+ 178:	74 03                	je     0x17d
+ 17a:	e9 54 01             	jmp    0x2d1
+ 17d:	8a 56 fc             	mov    -0x4(%bp),%dl
+ 180:	8a 66 f8             	mov    -0x8(%bp),%ah
+ 183:	88 d0                	mov    %dl,%al
+ 185:	30 e0                	xor    %ah,%al
+ 187:	3c 6f                	cmp    $0x6f,%al
+ 189:	74 03                	je     0x18e
+ 18b:	e9 43 01             	jmp    0x2d1
+ 18e:	8a 76 f9             	mov    -0x7(%bp),%dh
+ 191:	8a 4e fd             	mov    -0x3(%bp),%cl
+ 194:	84 ce                	test   %cl,%dh
+ 196:	74 03                	je     0x19b
+ 198:	e9 36 01             	jmp    0x2d1
+ 19b:	88 f0                	mov    %dh,%al
+ 19d:	08 c8                	or     %cl,%al
+ 19f:	3c 7f                	cmp    $0x7f,%al
+ 1a1:	74 03                	je     0x1a6
+ 1a3:	e9 2b 01             	jmp    0x2d1
+ 1a6:	88 d0                	mov    %dl,%al
+ 1a8:	08 f0                	or     %dh,%al
+ 1aa:	3c 3f                	cmp    $0x3f,%al
+ 1ac:	74 03                	je     0x1b1
+ 1ae:	e9 20 01             	jmp    0x2d1
+ 1b1:	8a 6e f7             	mov    -0x9(%bp),%ch
+ 1b4:	8a 5e fb             	mov    -0x5(%bp),%bl
+ 1b7:	88 e8                	mov    %ch,%al
+ 1b9:	20 d8                	and    %bl,%al
+ 1bb:	3c 40                	cmp    $0x40,%al
+ 1bd:	74 03                	je     0x1c2
+ 1bf:	e9 0f 01             	jmp    0x2d1
+ 1c2:	88 e0                	mov    %ah,%al
+ 1c4:	30 d8                	xor    %bl,%al
+ 1c6:	3c 11                	cmp    $0x11,%al
+ 1c8:	74 03                	je     0x1cd
+ 1ca:	e9 04 01             	jmp    0x2d1
+ 1cd:	88 e0                	mov    %ah,%al
+ 1cf:	30 e8                	xor    %ch,%al
+ 1d1:	3c 08                	cmp    $0x8,%al
+ 1d3:	74 03                	je     0x1d8
+ 1d5:	e9 f9 00             	jmp    0x2d1
+ 1d8:	8a 46 fa             	mov    -0x6(%bp),%al
+ 1db:	88 ef                	mov    %ch,%bh
+ 1dd:	20 c7                	and    %al,%bh
+ 1df:	80 ff 10             	cmp    $0x10,%bh
+ 1e2:	74 03                	je     0x1e7
+ 1e4:	e9 ea 00             	jmp    0x2d1
+ 1e7:	88 e7                	mov    %ah,%bh
+ 1e9:	20 ef                	and    %ch,%bh
+ 1eb:	88 7e f2             	mov    %bh,-0xe(%bp)
+ 1ee:	80 ff 51             	cmp    $0x51,%bh
+ 1f1:	75 3f                	jne    0x232
+ 1f3:	88 d7                	mov    %dl,%bh
+ 1f5:	32 7e f6             	xor    -0xa(%bp),%bh
+ 1f8:	80 ff 04             	cmp    $0x4,%bh
+ 1fb:	75 35                	jne    0x232
+ 1fd:	88 cf                	mov    %cl,%bh
+ 1ff:	08 c7                	or     %al,%bh
+ 201:	80 ff 76             	cmp    $0x76,%bh
+ 204:	75 2c                	jne    0x232
+ 206:	88 e7                	mov    %ah,%bh
+ 208:	08 cf                	or     %cl,%bh
+ 20a:	80 ff 5f             	cmp    $0x5f,%bh
+ 20d:	74 03                	je     0x212
+ 20f:	e9 bf 00             	jmp    0x2d1
+ 212:	88 f7                	mov    %dh,%bh
+ 214:	08 c7                	or     %al,%bh
+ 216:	80 ff 39             	cmp    $0x39,%bh
+ 219:	74 03                	je     0x21e
+ 21b:	e9 b3 00             	jmp    0x2d1
+ 21e:	30 f3                	xor    %dh,%bl
+ 220:	80 fb 71             	cmp    $0x71,%bl
+ 223:	74 03                	je     0x228
+ 225:	e9 a9 00             	jmp    0x2d1
+ 228:	20 d5                	and    %dl,%ch
+ 22a:	80 fd 10             	cmp    $0x10,%ch
+ 22d:	74 03                	je     0x232
+ 22f:	e9 9f 00             	jmp    0x2d1
+ 232:	30 c1                	xor    %al,%cl
+ 234:	80 f9 76             	cmp    $0x76,%cl
+ 237:	74 03                	je     0x23c
+ 239:	e9 95 00             	jmp    0x2d1
+ 23c:	8a 4e f6             	mov    -0xa(%bp),%cl
+ 23f:	88 f5                	mov    %dh,%ch
+ 241:	20 cd                	and    %cl,%ch
+ 243:	80 fd 30             	cmp    $0x30,%ch
+ 246:	74 03                	je     0x24b
+ 248:	e9 86 00             	jmp    0x2d1
+ 24b:	88 e5                	mov    %ah,%ch
+ 24d:	30 c5                	xor    %al,%ch
+ 24f:	80 fd 69             	cmp    $0x69,%ch
+ 252:	75 7d                	jne    0x2d1
+ 254:	80 7e f2 51          	cmpb   $0x51,-0xe(%bp)
+ 258:	75 77                	jne    0x2d1
+ 25a:	08 c4                	or     %al,%ah
+ 25c:	80 fc 79             	cmp    $0x79,%ah
+ 25f:	75 70                	jne    0x2d1
+ 261:	30 c8                	xor    %cl,%al
+ 263:	3c 02                	cmp    $0x2,%al
+ 265:	75 6a                	jne    0x2d1
+ 267:	30 f2                	xor    %dh,%dl
+ 269:	80 fa 0f             	cmp    $0xf,%dl
+ 26c:	75 63                	jne    0x2d1
+ 26e:	b8 01 03             	mov    $0x301,%ax
+ 271:	50                   	push   %ax
+ 272:	ff d6                	call   *%si
+ 274:	b8 e0 02             	mov    $0x2e0,%ax
+ 277:	50                   	push   %ax
+ 278:	ff 16 3e 03          	call   *0x33e
+ 27c:	b8 0a 03             	mov    $0x30a,%ax
+ 27f:	50                   	push   %ax
+ 280:	ff 16 3c 03          	call   *0x33c
+ 284:	b8 13 03             	mov    $0x313,%ax
+ 287:	50                   	push   %ax
+ 288:	ff 16 3c 03          	call   *0x33c
+ 28c:	b8 1c 03             	mov    $0x31c,%ax
+ 28f:	50                   	push   %ax
+ 290:	ff 16 3c 03          	call   *0x33c
+ 294:	b8 25 03             	mov    $0x325,%ax
+ 297:	50                   	push   %ax
+ 298:	ff 16 3c 03          	call   *0x33c
+ 29c:	b8 e5 02             	mov    $0x2e5,%ax
+ 29f:	50                   	push   %ax
+ 2a0:	ff 16 3e 03          	call   *0x33e
+ 2a4:	8d 46 f6             	lea    -0xa(%bp),%ax
+ 2a7:	50                   	push   %ax
+ 2a8:	ff 16 3c 03          	call   *0x33c
+ 2ac:	b0 7d                	mov    $0x7d,%al
+ 2ae:	50                   	push   %ax
+ 2af:	ff 16 40 03          	call   *0x340
+ 2b3:	c7 46 f4 e8 03       	movw   $0x3e8,-0xc(%bp)
+ 2b8:	83 c4 12             	add    $0x12,%sp
+ 2bb:	8b 46 f4             	mov    -0xc(%bp),%ax
+ 2be:	89 c2                	mov    %ax,%dx
+ 2c0:	4a                   	dec    %dx
+ 2c1:	89 56 f4             	mov    %dx,-0xc(%bp)
+ 2c4:	85 c0                	test   %ax,%ax
+ 2c6:	75 f3                	jne    0x2bb
+ 2c8:	b8 43 00             	mov    $0x43,%ax
+ 2cb:	89 ec                	mov    %bp,%sp
+ 2cd:	5d                   	pop    %bp
+ 2ce:	5f                   	pop    %di
+ 2cf:	5e                   	pop    %si
+ 2d0:	c3                   	ret
+ 2d1:	b8 2e 03             	mov    $0x32e,%ax
+ 2d4:	50                   	push   %ax
+ 2d5:	ff d6                	call   *%si
+ 2d7:	83 c4 02             	add    $0x2,%sp
+ 2da:	b8 bd ff             	mov    $0xffbd,%ax
+ 2dd:	eb ec                	jmp    0x2cb
+ 2df:	00 21                	add    %ah,(%bx,%di)
+ 2e1:	0a 00                	or     (%bx,%si),%al
+ 2e3:	00 00                	add    %al,(%bx,%si)
+ 2e5:	21 21                	and    %sp,(%bx,%di)
+ 2e7:	5f                   	pop    %di
+ 2e8:	00 00                	add    %al,(%bx,%si)
+ 2ea:	67 75 65             	addr32 jne 0x352
+ 2ed:	73 73                	jae    0x362
+ 2ef:	20 74 68             	and    %dh,0x68(%si)
+ 2f2:	00 65 20             	add    %ah,0x20(%di)
+ 2f5:	70 61                	jo     0x358
+ 2f7:	73 73                	jae    0x36c
+ 2f9:	77 6f                	ja     0x36a
+ 2fb:	00 72 64             	add    %dh,0x64(%bp,%si)
+ 2fe:	3a 20                	cmp    (%bx,%si),%ah
+ 300:	00 63 6f             	add    %ah,0x6f(%bp,%di)
+ 303:	6e                   	outsb  %ds:(%si),(%dx)
+ 304:	67 72 61             	addr32 jb 0x368
+ 307:	74 73                	je     0x37c
+ 309:	00 67 61             	add    %ah,0x61(%bx)
+ 30c:	73 6c                	jae    0x37a
+ 30e:	69 67 68 74 00       	imul   $0x74,0x68(%bx),%sp
+ 313:	43                   	inc    %bx
+ 314:	54                   	push   %sp
+ 315:	46                   	inc    %si
+ 316:	7b 63                	jnp    0x37b
+ 318:	68 33 63             	push   $0x6333
+ 31b:	00 6b 5f             	add    %ch,0x5f(%bp,%di)
+ 31e:	30 75 74             	xor    %dh,0x74(%di)
+ 321:	5f                   	pop    %di
+ 322:	6c                   	insb   (%dx),%es:(%di)
+ 323:	79 00                	jns    0x325
+ 325:	72 61                	jb     0x388
+ 327:	2d 68 6f             	sub    $0x6f68,%ax
+ 32a:	72 73                	jb     0x39f
+ 32c:	65 00 6e 6f          	add    %ch,%gs:0x6f(%bp)
+ 330:	70 65                	jo     0x397
+ 332:	20 3a                	and    %bh,(%bp,%si)
+ 334:	28 0a                	sub    %cl,(%bp,%si)
+ 336:	00 00                	add    %al,(%bx,%si)
+ 338:	00 21                	add    %ah,(%bx,%di)
+ 33a:	06                   	push   %es
+ 33b:	20 04                	and    %al,(%si)
+ 33d:	20 02                	and    %al,(%bp,%si)
+ 33f:	20 00                	and    %al,(%bx,%si)
+ 341:	20 00                	and    %al,(%bx,%si)
+	...

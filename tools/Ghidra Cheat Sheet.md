@@ -129,8 +129,34 @@ Ghidra has a built-in Jython shell:
 
 ---
 
+## 6. ghidrasql & libxsql Integration
+
+[ghidrasql](ghidrasql/README.md) exposes Ghidra program database internals (functions, xrefs, strings, decompilation, types, disassembly) as live SQLite virtual tables using the [libxsql](libxsql/README.md) engine and `LibGhidraHost` extension.
+
+### Setup & Connection
+1. Install `LibGhidraHost` Ghidra extension (`tools/ghidrasql/libghidra/ghidra-extension`).
+2. Enable plugin in CodeBrowser: **File -> Configure -> Ghidra Core -> LibGhidraHostPlugin**.
+3. Start host from **Tools -> libghidra Host -> Start Server** (default port `18080`).
+
+### Querying via `ghidrasql` CLI
+```bash
+# Query total function count
+ghidrasql --url http://127.0.0.1:18080 -q "SELECT COUNT(*) FROM funcs"
+
+# Find references to string constant
+ghidrasql --url http://127.0.0.1:18080 -q "SELECT f.name, hex(x.from_addr) FROM xrefs x JOIN funcs f ON x.from_addr >= f.addr AND x.from_addr < f.end_addr WHERE x.to_addr = 0x403018"
+
+# Inspect decompiled function local variables
+ghidrasql --url http://127.0.0.1:18080 -q "SELECT local_id, name, type FROM decomp_lvars WHERE func_addr = 0x401120"
+```
+
+See [SQL Binary Querying Cheat Sheet](SQL%20Binary%20Querying%20Cheat%20Sheet.md) for full SQL table schemas and advanced queries.
+
+---
+
 ## Related Links
 * [Reverse Engineering Playbook](../Reverse%20Engineering%20Playbook.md)
+* [SQL Binary Querying Cheat Sheet](SQL%20Binary%20Querying%20Cheat%20Sheet.md)
 * [IDA Pro Cheat Sheet](IDA%20Pro%20Cheat%20Sheet.md)
 * [x64dbg Cheat Sheet](x64dbg%20Cheat%20Sheet.md)
 * [GDB Cheat Sheet](GDB%20Cheat%20Sheet.md)

@@ -1,6 +1,6 @@
 # Reverse Engineering Vault
 
-Portable RE-focused slice of the H4G CTF vault for Kali Linux, OpenCode, Ghidra, and GhidraMCP.
+Portable RE-focused slice of the H4G CTF vault for Kali Linux, OpenCode, Ghidra, GhidraMCP, IDA Pro, IDASQL, ghidrasql, and libxsql.
 
 This folder is designed to be copied as-is to a Kali machine. It keeps the reverse engineering playbooks, tool references, target note workflow, practice material, and crackmes.one CTF 2026 binaries together without requiring the full vault.
 
@@ -10,18 +10,21 @@ This folder is designed to be copied as-is to a Kali machine. It keeps the rever
 - `Reverse Engineering Playbook.md` - main reversing workflow, triage commands, solver cookbook, and tool map.
 - `blueprints/Reverse Engineering Blueprint.md` - decision tree for ELF, PE, bytecode, WASM, packed binaries, VM challenges, and more.
 - `guides/Reverse Engineering Tool Workflow.md` - situation-driven tool selection for Kali and Windows-host PE work.
-- `.agents/AGENTS.md` - OpenCode agent instructions for GhidraMCP-assisted solving.
+- `AGENTS.md` - OpenCode agent instructions for GhidraMCP, IDASQL, ghidrasql, and IDA Pro-assisted solving.
 - `references/CODEX_SYSTEM_PROMPT.md` - evidence-first note workflow used by the original vault.
 
 ## Folder Map
 
 ```text
 reverse-engineering-vault/
-├── .agents/                         # OpenCode agent instructions
+├── AGENTS.md                         # OpenCode agent instructions
 ├── RE-Targets/                       # Per-target analysis notes
 ├── blueprints/                       # RE decision trees
 ├── guides/                           # RE operational playbooks
-├── tools/                            # Ghidra, GDB, x64dbg, Z3, CLI, and C reversing sheets
+├── tools/                            # Cheat sheets (IDA Pro, Ghidra, SQL Querying, GDB, x64dbg, Z3, CLI)
+│   ├── idasql/                       # IDASQL repo & agent runbooks
+│   ├── ghidrasql/                    # ghidrasql repo & agent runbooks
+│   └── libxsql/                      # libxsql core C++ engine repo
 ├── references/                       # x86, syscall, workflow, and use-case references
 ├── rev_source/                       # Z3 practice and RE study writeups
 ├── _source_crackmesone/              # crackmes.one CTF 2026 practice binaries/writeups

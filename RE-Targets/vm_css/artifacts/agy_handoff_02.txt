@@ -1,0 +1,105 @@
+You are receiving one legal reverse-engineering implementation task. Execute only Approach 02, save artifacts before running them, and leave a complete disk handoff.
+
+MISSION PACKET
+- Vault root: /home/kaizo/reverse-engineering-vault
+- Target: vm_css
+- Target directory: /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css
+- Original artifact: /home/kaizo/gaslight/rev/handout/vm.html
+- Working copy: NONE
+- SHA256: 7fdd942d0aeece84911a01a3ca1f78d3400a8cc0090b5c9189d5a556bb29542c
+- Format/arch/bits/endian: HTML/CSS-encoded Intel 8086 memory / x86 / 16 / little
+- Approach: 02 z3_input_constraints at /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_02_z3_input_constraints.md
+- Success: exact validated eight-byte input and complete gaslightCTF{...} output proven by original disassembly plus concrete forward checks
+- Authorization: static analysis and local solver/checker execution only; do not launch a browser or execute/modify the original HTML
+
+READ FIRST IN EXACT ORDER
+1. /home/kaizo/.codex/RTK.md
+2. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_SOLVE_LOG.md
+3. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_01_hardcoded_flag_memory_FAILED.md
+4. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_02_z3_input_constraints.md
+5. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_TARGET_NOTE.md
+6. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/disassembly.txt
+7. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/verification.txt
+Do not inspect or execute the target until these reads finish. Do not repeat Approach 01's incomplete static-string claim.
+
+OBSERVED TOPOLOGY AND CONSTANTS
+- CSS IP initializes to 0x0100. `artifacts/memory.bin` is the exact 0x0000-0x05ff image extracted from source hash above.
+- Input bytes map as unsigned 8-bit values: x0=[BP-0x0a], x1=[BP-0x09], x2=[BP-0x08], x3=[BP-0x07], x4=[BP-0x06], x5=[BP-0x05], x6=[BP-0x04], x7=[BP-0x03].
+- 0x0168 compares DI to 8 and fails if DI>8; 0x0174 tests DI&1 and fails if odd.
+- Loads: 0x017d DL=x6; 0x0180 AH=x2; 0x018e DH=x3; 0x0191 CL=x7; 0x01b1 CH=x1; 0x01b4 BL=x5; 0x01d8 AL=x4.
+- Success comparisons, in instruction order and all 8-bit:
+  0x0183-0x018b: (x6 XOR x2)==0x6f.
+  0x0194-0x0198: (x3 AND x7)==0x00.
+  0x019b-0x01a3: (x3 OR x7)==0x7f.
+  0x01a6-0x01ae: (x6 OR x3)==0x3f.
+  0x01b7-0x01bf: (x1 AND x5)==0x40.
+  0x01c2-0x01ca: (x2 XOR x5)==0x11.
+  0x01cd-0x01d5: (x2 XOR x1)==0x08.
+  0x01db-0x01e4: (x1 AND x4)==0x10.
+  0x01e7-0x01f1: temp=(x2 AND x1); conditional block below executes only if temp==0x51. A later mandatory check at 0x0254 requires temp==0x51, so any success path necessarily executes it.
+  0x01f3-0x01fb: (x6 XOR x0)==0x04.
+  0x01fd-0x0204: (x7 OR x4)==0x76.
+  0x0206-0x020f: (x2 OR x7)==0x5f.
+  0x0212-0x021b: (x3 OR x4)==0x39.
+  0x021e-0x0225: (x5 XOR x3)==0x71.
+  0x0228-0x022f: (x1 AND x6)==0x10; CH is mutated but overwritten at 0x023f.
+  0x0232-0x0239: (x7 XOR x4)==0x76.
+  0x023c sets CL=x0; 0x023f-0x0248 requires (x3 AND x0)==0x30.
+  0x024b-0x0252: (x2 XOR x4)==0x69.
+  0x0254-0x0258: temp==0x51, where temp was x2 AND x1.
+  0x025a-0x025f: (x2 OR x4)==0x79.
+  0x0261-0x0265: (x4 XOR x0)==0x02.
+  0x0267-0x026c: (x6 XOR x3)==0x0f.
+- Success output 0x026e-0x02af writes in order: `congrats`, `!\n`, `gaslight`, `CTF{ch3c`, `k_0ut_ly`, `ra-horse`, `!!_`, the eight-byte buffer x0..x7, then literal byte 0x7d `}`.
+- Therefore exact flag topology is `gaslightCTF{ch3ck_0ut_lyra-horse!!_<x0..x7>}`.
+
+KNOWN UNKNOWNS
+- Do not assume printable bounds or uniqueness before model enumeration.
+- The input loop can terminate early, but validation and output read all eight stack slots; establish the intended concrete eight-byte sequence from constraints and original behavior rather than guessing uninitialized bytes.
+
+PRIOR FAILURE
+- Approach 01 incorrectly omitted `!!_` and the dynamic input. Its candidate was retracted. Never treat static string fragments alone as the full flag.
+
+TOOL DISCOVERY
+Begin shell work with `cd /home/kaizo/reverse-engineering-vault; source /home/kaizo/reversing-env/bin/activate`. Probe `rtk which rtk python3 objdump file strings`, `rtk ps aux`, `rtk ss -ltnp`, and `rtk ls -la /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css`. Use rtk wrappers where evidence is preserved. Z3 from the required venv and GNU objdump are permitted fallbacks. Ghidra/IDA are unnecessary; do not install/download tools, alter global config, launch GUIs, or claim unavailable services worked.
+
+SOURCE-INTEGRITY AND EPISTEMIC GATES
+- Never modify the handout, original HTML, or any `_source_*` directory.
+- Put scripts/logs only under target artifacts. Save scripts before running. Never delete/rename failed records or truncate notes.
+- Label observed/inferred/hypothesis. Trace every offset, operand, constant, and condition to original disassembly. Preserve 8-bit width and register mutations.
+- Do not add printable constraints merely to force a result. Zero/multiple models are evidence to investigate. A solver printout alone is not verification.
+
+CREATE OR MODIFY ONLY
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/solver_02_z3_input_constraints.py
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/verification_02.txt
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_02_z3_input_constraints.md
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_SOLVE_LOG.md
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_TARGET_NOTE.md
+
+IMPLEMENT ONLY APPROACH 02
+1. Verify source hash and exact disassembly operands before coding.
+2. Save a Z3 BitVec(8) solver before running. Encode all listed constraints with no unsupported bounds and enumerate models to prove uniqueness or expose ambiguity.
+3. Include a separate concrete forward checker that accepts raw candidate bytes, recomputes every comparison in instruction order, and fails loudly on any mismatch.
+4. Reconstruct the complete success output byte-for-byte from proven static pieces plus candidate and verify its format/length.
+5. Rerun cleanly under the venv and record exact command/output in verification_02.txt.
+
+ABORT
+- Operand mapping or branch topology differs from original disassembly; solver is unsat; multiple models remain and original semantics cannot distinguish them; forward checking fails; or full output cannot be proven. Do not begin another approach.
+
+VERIFICATION GATE
+Before SOLVED: read every changed file; rerun from a clean command; validate source hash; enumerate models; run concrete forward checks against every original comparison; prove exact success-output concatenation and flag format. Original HTML/disassembly is the authority. If this cannot be completed, report IMPLEMENTED_UNVERIFIED or FAILED and leave Flag empty.
+
+DOCUMENTATION GATE
+On verified success mark Approach 02 and `_SOLVE_LOG.md` SOLVED with exact flag, commands, hashes, model count, forward-check results, and append a dated `_TARGET_NOTE.md` entry. On failure write the required Approach 02 FAILED record and clear stale IN_PROGRESS. Never overwrite prior evidence.
+
+RETURN EXACT SECTIONS
+STATUS: SOLVED | FAILED | BLOCKED | IMPLEMENTED_UNVERIFIED
+FILES READ
+TOOLS PROBED
+FILES CREATED OR MODIFIED
+COMMANDS RUN
+OBSERVED EVIDENCE
+INFERENCES
+VERIFICATION (exact rerun, expected, actual, original authority)
+FLAG (verified or NOT VERIFIED)
+REMAINING RISKS / HANDOFF

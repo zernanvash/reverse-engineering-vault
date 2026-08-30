@@ -1,0 +1,7 @@
+
+attach 43291
+b *0x789e5261ca5b
+c
+info registers rcx rax rsi rdi r14 rdx r12 r13
+c
+q

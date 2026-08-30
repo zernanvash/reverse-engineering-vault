@@ -1,0 +1,20 @@
+
+b getchar
+run
+# Switch to main frame
+f 1
+print func_h1dden
+python
+import gdb
+func_h1dden = int(gdb.parse_and_eval('func_h1dden'))
+bp_addr = func_h1dden - 0x1920 + 0x1a5b
+print('DYNAMIC BP:', hex(bp_addr))
+gdb.Breakpoint(f'*{bp_addr}')
+end
+continue
+# GDB will stop at 0x1a5b! Let's print registers!
+info registers rcx rax rsi rdi r14 rdx r12 r13
+# Let's print the instruction at  to see what it is
+x/i 
+continue
+q

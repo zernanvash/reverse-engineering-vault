@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=awasmsafe
+Exec=AppRun --no-sandbox %U
+Terminal=false
+Type=Application
+Icon=awasmsafe
+StartupWMClass=awasmsafe
+X-AppImage-Version=1.0.0
+Categories=Utility;

@@ -1,0 +1,88 @@
+You are receiving the implementation torch for one legal reverse-engineering challenge. Execute only the selected approach, save every artifact before running it, and leave a complete disk handoff.
+
+MISSION PACKET
+- Vault root: /home/kaizo/reverse-engineering-vault
+- Target name: vm_css
+- Target directory: /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css
+- Original artifact: /home/kaizo/gaslight/rev/handout/vm.html
+- Working copy: NONE
+- SHA256: 7fdd942d0aeece84911a01a3ca1f78d3400a8cc0090b5c9189d5a556bb29542c
+- Format/architecture/bitness/endian: HTML containing CSS-encoded Intel 8086 memory / x86 / 16 / little
+- Current approach: 01 hardcoded_flag_memory at /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_01_hardcoded_flag_memory.md
+- Expected success: exact gaslightCTF{...} candidate and static proof that the 8086 success path writes its buffer
+- Execution authorization: static analysis only; do not launch a browser or execute the emulated program
+
+READ FIRST IN EXACT ORDER
+1. /home/kaizo/.codex/RTK.md
+2. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_SOLVE_LOG.md
+3. Every *_FAILED.md referenced by the solve log (currently NONE)
+4. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_01_hardcoded_flag_memory.md
+5. /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_TARGET_NOTE.md
+6. /home/kaizo/gaslight/rev/handout/vm.html only as targeted static input
+
+Do not inspect the target until those reads are complete.
+
+OBSERVED EVIDENCE FROM PARENT
+- file identifies vm.html as UTF-8 HTML; SHA256 is exact value above.
+- CSS @property --IP has integer initial-value 256, so entry IP is 0x0100.
+- Emulated memory is encoded by @property --mN blocks with decimal integer initial-value bytes.
+- Regex extraction found printable runs at: prompt 0x02ea, success text 0x0301, flag-shaped bytes beginning 0x0313, failure text 0x032e.
+- The page documentation says it emulates Intel 8086 and loads a program at 0x0100.
+- Preserve addresses as 16-bit offsets and bytes as unsigned 8-bit values.
+
+KNOWN UNKNOWNS
+- Exact validator topology and correct password are unknown and are not part of this approach.
+- Exact success-path instructions and full candidate terminator/length remain to be measured.
+
+PRIOR FAILURES
+- NONE.
+
+TOOL DISCOVERY GATE
+Start shell work with: cd /home/kaizo/reverse-engineering-vault; source /home/kaizo/reversing-env/bin/activate
+Use rtk wrappers where they preserve evidence. Probe with harmless commands: rtk which rtk python3 objdump file strings; rtk ps aux; rtk ss -ltnp; rtk ls -la /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css. Do not install, download, change global configuration, launch GUI tools, or claim unavailable services worked. Ghidra/IDA are not required; GNU objdump in i8086 binary mode is the permitted fallback/static tool.
+
+SOURCE INTEGRITY AND EPISTEMIC GATES
+- Never modify /home/kaizo/gaslight/rev/handout, _source_crackmesone, or the original HTML.
+- Put scripts, reconstructed images, disassembly, and logs only in the target artifacts directory.
+- Save scripts before running. Do not delete, rename, or truncate existing notes.
+- Label facts observed/inferred/hypothesis. Every address, byte, branch, and constraint must trace to target evidence.
+- Do not promote a readable string into a solution without proving its role in original-target control flow.
+- Preserve 8-bit memory bytes, 16-bit addresses, little endian behavior.
+
+CREATE OR MODIFY ONLY
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/extract_memory.py
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/memory.bin
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/disassembly.txt
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/artifacts/verification.txt
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/approaches/approach_01_hardcoded_flag_memory.md
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_SOLVE_LOG.md
+- /home/kaizo/reverse-engineering-vault/RE-Targets/vm_css/_TARGET_NOTE.md
+
+IMPLEMENT EXACTLY THIS APPROACH
+1. Write extract_memory.py first. It must verify the original HTML SHA256, parse each @property --mN integer initial value, reject duplicate/missing main-memory cells or out-of-range bytes, and reconstruct main memory 0x0000..0x05ff into memory.bin.
+2. Make it print exact NUL-terminated strings and hex at 0x02ea, 0x0301, 0x0313, 0x032e, plus candidate length/format.
+3. Run it only after saving it, under the required venv.
+4. Disassemble memory.bin as i8086 with addresses aligned to the memory offsets and save disassembly.txt.
+5. Trace code references to success text 0x0301 and flag buffer 0x0313. Record instruction addresses and branch topology in verification.txt.
+6. Rerun from a clean command and compare exact result with original HTML. Only original-target evidence that the success branch outputs the complete candidate permits SOLVED.
+
+ABORT
+- Hash mismatch, malformed/missing memory encoding, incomplete flag, candidate is decoy/unreachable, or objdump cannot establish the needed control-flow reference. Do not begin another approach.
+
+VERIFICATION GATE
+Before SOLVED: read every changed file; rerun extractor/disassembler; validate against original HTML; prove success control flow and exact candidate; confirm gaslightCTF{...} format and length. A script merely printing a string is insufficient. If authoritative original-artifact verification cannot be established, return IMPLEMENTED_UNVERIFIED and do not populate Flag or flag.txt.
+
+DOCUMENTATION GATE
+On verified success, mark the approach SOLVED, update _SOLVE_LOG.md to SOLVED with exact flag/commands/hash/result, and append a dated entry to _TARGET_NOTE.md. On failure write the required *_FAILED.md and clear stale IN_PROGRESS. On unavailable authoritative verification document IMPLEMENTED_UNVERIFIED without putting a candidate in the Flag field.
+
+RETURN EXACT SECTIONS
+STATUS: SOLVED | FAILED | BLOCKED | IMPLEMENTED_UNVERIFIED
+FILES READ
+TOOLS PROBED
+FILES CREATED OR MODIFIED
+COMMANDS RUN
+OBSERVED EVIDENCE
+INFERENCES
+VERIFICATION (exact rerun, expected, actual, authority)
+FLAG (verified or NOT VERIFIED)
+REMAINING RISKS / HANDOFF

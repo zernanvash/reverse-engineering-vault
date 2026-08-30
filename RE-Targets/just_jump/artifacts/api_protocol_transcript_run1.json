@@ -1,0 +1,9 @@
+{
+  "authoritative": true,
+  "baseUrl": "https://2867-212-34-11-92.ngrok-free.app",
+  "completedAt": "2026-08-14T21:54:56.381575+00:00",
+  "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+  "requests": [],
+  "startedAt": "2026-08-14T21:54:55.317160+00:00",
+  "status": "FAILED"
+}

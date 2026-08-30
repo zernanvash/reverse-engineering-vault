@@ -1,0 +1,1018 @@
+assembly=/home/kaizo/thryvectf/rev/just_jump/Just_Jump/My project_Data/Managed/Assembly-CSharp.dll.bak
+sha256=d90ce166a2583ae1244f87f946b58cb8f670289eb2a1a9f0bd6f7764f6c6a694
+
+TYPE CameraFollow METHOD .ctor RVA 0x210d
+  IL_0001: ldarg.0
+  IL_0002: ldc.r4 5.0
+  IL_0007: stfld token(0x04000002) Field:smoothSpeed
+  IL_000c: ldarg.0
+  IL_000d: ldc.r4 0.0
+  IL_0012: ldc.r4 1.5
+  IL_0017: ldc.r4 -10.0
+  IL_001c: newobj token(0x0A00001C) MemberRef:.ctor
+  IL_0021: stfld token(0x04000003) Field:offset
+  IL_0026: ldarg.0
+  IL_0027: ldc.i4.1
+  IL_0028: stfld token(0x04000004) Field:followHorizontal
+  IL_002d: ldarg.0
+  IL_002e: ldc.i4.1
+  IL_002f: stfld token(0x04000005) Field:followVertical
+  IL_0034: ldarg.0
+  IL_0035: call token(0x0A00001D) MemberRef:.ctor
+  IL_003a: nop
+  IL_003b: ret
+
+TYPE ChallengeAPI METHOD get_SessionReady RVA 0x2149
+  IL_0001: ldarg.0
+  IL_0002: ldfld token(0x04000008) Field:<SessionReady>k__BackingField
+  IL_0007: ret
+
+TYPE ChallengeAPI METHOD set_SessionReady RVA 0x2151
+  IL_0001: ldarg.0
+  IL_0002: ldarg.1
+  IL_0003: stfld token(0x04000008) Field:<SessionReady>k__BackingField
+  IL_0008: ret
+
+TYPE ChallengeAPI METHOD get_CollectedCoins RVA 0x215a
+  IL_0001: ldarg.0
+  IL_0002: ldfld token(0x04000009) Field:<CollectedCoins>k__BackingField
+  IL_0007: ret
+
+TYPE ChallengeAPI METHOD set_CollectedCoins RVA 0x2162
+  IL_0001: ldarg.0
+  IL_0002: ldarg.1
+  IL_0003: stfld token(0x04000009) Field:<CollectedCoins>k__BackingField
+  IL_0008: ret
+
+TYPE ChallengeAPI METHOD Awake RVA 0x216c
+  IL_000c: nop
+  IL_000d: ldsfld token(0x04000006) Field:Instance
+  IL_0012: ldnull
+  IL_0013: call token(0x0A00001E) MemberRef:op_Inequality
+  IL_0018: brfalse.s 39
+  IL_001a: ldsfld token(0x04000006) Field:Instance
+  IL_001f: ldarg.0
+  IL_0020: call token(0x0A00001E) MemberRef:op_Inequality
+  IL_0025: br.s 40
+  IL_0027: ldc.i4.0
+  IL_0028: stloc.0
+  IL_0029: ldloc.0
+  IL_002a: brfalse.s 59
+  IL_002c: nop
+  IL_002d: ldarg.0
+  IL_002e: call token(0x0A00001F) MemberRef:get_gameObject
+  IL_0033: call token(0x0A000020) MemberRef:Destroy
+  IL_0038: nop
+  IL_0039: br.s 65
+  IL_003b: ldarg.0
+  IL_003c: stsfld token(0x04000006) Field:Instance
+  IL_0041: ret
+
+TYPE ChallengeAPI METHOD Start RVA 0x21ae
+  IL_0001: nop
+  IL_0002: ldarg.0
+  IL_0003: ldarg.0
+  IL_0004: call token(0x06000009) MethodDef:StartServerSession
+  IL_0009: call token(0x0A000021) MemberRef:StartCoroutine
+  IL_000e: pop
+  IL_000f: ret
+
+TYPE ChallengeAPI METHOD StartServerSession RVA 0x21be
+  IL_0001: ldc.i4.0
+  IL_0002: newobj token(0x0600005E) MethodDef:.ctor
+  IL_0007: dup
+  IL_0008: ldarg.0
+  IL_0009: stfld token(0x04000069) Field:<>4__this
+  IL_000e: ret
+
+TYPE ChallengeAPI METHOD CollectCoin RVA 0x21d0
+  IL_000c: nop
+  IL_000d: ldarg.0
+  IL_000e: call token(0x06000003) MethodDef:get_SessionReady
+  IL_0013: ldc.i4.0
+  IL_0014: ceq
+  IL_0016: stloc.0
+  IL_0017: ldloc.0
+  IL_0018: brfalse.s 47
+  IL_001a: nop
+  IL_001b: ldarg.2
+  IL_001c: brtrue.s 32
+  IL_001e: br.s 45
+  IL_0020: ldarg.2
+  IL_0021: ldc.i4.0
+  IL_0022: ldstr string token(0x70000001) 'Server session is not ready.'
+  IL_0027: callvirt token(0x0A000022) MemberRef:Invoke
+  IL_002c: nop
+  IL_002d: br.s 62
+  IL_002f: ldarg.0
+  IL_0030: ldarg.0
+  IL_0031: ldarg.1
+  IL_0032: ldarg.2
+  IL_0033: call token(0x0600000B) MethodDef:CollectCoinRequest
+  IL_0038: call token(0x0A000021) MemberRef:StartCoroutine
+  IL_003d: pop
+  IL_003e: ret
+
+TYPE ChallengeAPI METHOD CollectCoinRequest RVA 0x220f
+  IL_0001: ldc.i4.0
+  IL_0002: newobj token(0x0600004B) MethodDef:.ctor
+  IL_0007: dup
+  IL_0008: ldarg.0
+  IL_0009: stfld token(0x04000052) Field:<>4__this
+  IL_000e: dup
+  IL_000f: ldarg.1
+  IL_0010: stfld token(0x04000050) Field:coinId
+  IL_0015: dup
+  IL_0016: ldarg.2
+  IL_0017: stfld token(0x04000051) Field:callback
+  IL_001c: ret
+
+TYPE ChallengeAPI METHOD RequestFlag RVA 0x222c
+  IL_000c: nop
+  IL_000d: ldarg.0
+  IL_000e: call token(0x06000003) MethodDef:get_SessionReady
+  IL_0013: ldc.i4.0
+  IL_0014: ceq
+  IL_0016: stloc.0
+  IL_0017: ldloc.0
+  IL_0018: brfalse.s 47
+  IL_001a: nop
+  IL_001b: ldarg.1
+  IL_001c: brtrue.s 32
+  IL_001e: br.s 45
+  IL_0020: ldarg.1
+  IL_0021: ldc.i4.0
+  IL_0022: ldstr string token(0x70000001) 'Server session is not ready.'
+  IL_0027: callvirt token(0x0A000022) MemberRef:Invoke
+  IL_002c: nop
+  IL_002d: br.s 61
+  IL_002f: ldarg.0
+  IL_0030: ldarg.0
+  IL_0031: ldarg.1
+  IL_0032: call token(0x0600000D) MethodDef:FinishRequestCoroutine
+  IL_0037: call token(0x0A000021) MemberRef:StartCoroutine
+  IL_003c: pop
+  IL_003d: ret
+
+TYPE ChallengeAPI METHOD FinishRequestCoroutine RVA 0x226a
+  IL_0001: ldc.i4.0
+  IL_0002: newobj token(0x06000051) MethodDef:.ctor
+  IL_0007: dup
+  IL_0008: ldarg.0
+  IL_0009: stfld token(0x04000059) Field:<>4__this
+  IL_000e: dup
+  IL_000f: ldarg.1
+  IL_0010: stfld token(0x04000058) Field:callback
+  IL_0015: ret
+
+TYPE ChallengeAPI METHOD PostJson RVA 0x2280
+  IL_0001: ldc.i4.0
+  IL_0002: newobj token(0x06000057) MethodDef:.ctor
+  IL_0007: dup
+  IL_0008: ldarg.0
+  IL_0009: stfld token(0x04000063) Field:<>4__this
+  IL_000e: dup
+  IL_000f: ldarg.1
+  IL_0010: stfld token(0x0400005F) Field:endpoint
+  IL_0015: dup
+  IL_0016: ldarg.2
+  IL_0017: stfld token(0x04000060) Field:json
+  IL_001c: dup
+  IL_001d: ldarg.3
+  IL_001e: stfld token(0x04000061) Field:onSuccess
+  IL_0023: dup
+  IL_0024: ldarg.s argument(0x0004)
+  IL_0026: stfld token(0x04000062) Field:onError
+  IL_002b: ret
+
+TYPE ChallengeAPI METHOD .ctor RVA 0x22ac
+  IL_0001: ldarg.0
+  IL_0002: ldstr string token(0x7000003B) 'https://2867-212-34-11-92.ngrok-free.app'
+  IL_0007: stfld token(0x04000007) Field:serverUrl
+  IL_000c: ldarg.0
+  IL_000d: call token(0x0A00001D) MemberRef:.ctor
+  IL_0012: nop
+  IL_0013: ret
+
+TYPE ChallengeAPI METHOD <StartServerSession>b__18_0 RVA 0x22c0
+  IL_000c: nop
+  IL_000d: ldarg.1
+  IL_000e: call token(0x2B000001)
+  IL_0013: stloc.0
+  IL_0014: ldloc.0
+  IL_0015: brfalse.s 31
+  IL_0017: ldloc.0
+  IL_0018: ldfld token(0x04000038) Field:success
+  IL_001d: br.s 32
+  IL_001f: ldc.i4.0
+  IL_0020: stloc.1
+  IL_0021: ldloc.1
+  IL_0022: brfalse.s 71
+  IL_0024: nop
+  IL_0025: ldarg.0
+  IL_0026: ldloc.0
+  IL_0027: ldfld token(0x04000039) Field:sessionId
+  IL_002c: stfld token(0x0400000A) Field:sessionId
+  IL_0031: ldarg.0
+  IL_0032: ldc.i4.1
+  IL_0033: call token(0x06000004) MethodDef:set_SessionReady
+  IL_0038: nop
+  IL_0039: ldstr string token(0x7000008D) 'Challenge session started.'
+  IL_003e: call token(0x0A000024) MemberRef:Log
+  IL_0043: nop
+  IL_0044: nop
+  IL_0045: br.s 84
+  IL_0047: nop
+  IL_0048: ldstr string token(0x700000C3) 'Could not start challenge session.'
+  IL_004d: call token(0x0A000025) MemberRef:LogError
+  IL_0052: nop
+  IL_0053: nop
+  IL_0054: ret
+
+TYPE CoinCollector METHOD .ctor RVA 0x2315
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE CoinPickup METHOD .ctor RVA 0x2371
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE DeathZone METHOD .ctor RVA 0x23a6
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE GameManager METHOD .ctor RVA 0x2459
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE MainMenu METHOD .ctor RVA 0x248a
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE PlatformTracker METHOD .ctor RVA 0x2493
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE PlayerController METHOD .ctor RVA 0x2700
+  IL_000c: ldarg.0
+  IL_000d: ldc.r4 5.0
+  IL_0012: stfld token(0x04000010) Field:moveSpeed
+  IL_0017: ldarg.0
+  IL_0018: ldc.r4 12.0
+  IL_001d: stfld token(0x04000011) Field:jumpForce
+  IL_0022: ldarg.0
+  IL_0023: ldc.r4 20.0
+  IL_0028: stfld token(0x04000012) Field:superJumpForce
+  IL_002d: ldarg.0
+  IL_002e: ldc.r4 0.15000000596046448
+  IL_0033: stfld token(0x04000016) Field:groundCheckRadius
+  IL_0038: ldarg.0
+  IL_0039: ldc.i4.1
+  IL_003a: stfld token(0x04000019) Field:facingRight
+  IL_003f: ldarg.0
+  IL_0040: ldc.r4 -10.0
+  IL_0045: stfld token(0x0400001B) Field:deathY
+  IL_004a: ldarg.0
+  IL_004b: ldc.i4.0
+  IL_004c: stfld token(0x0400001E) Field:jumpCount
+  IL_0051: ldarg.0
+  IL_0052: ldc.i4.0
+  IL_0053: stfld token(0x0400001F) Field:totalJumps
+  IL_0058: ldarg.0
+  IL_0059: ldc.i4.0
+  IL_005a: stfld token(0x04000020) Field:superJumpSeed
+  IL_005f: ldarg.0
+  IL_0060: call token(0x0A00001D) MemberRef:.ctor
+  IL_0065: nop
+  IL_0066: ret
+
+TYPE SecretPlatform METHOD .ctor RVA 0x2792
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE ServerCoin METHOD .ctor RVA 0x2843
+  IL_0001: ldarg.0
+  IL_0002: ldc.r4 5.0
+  IL_0007: stfld token(0x04000022) Field:destroyDelay
+  IL_000c: ldarg.0
+  IL_000d: call token(0x0A00001D) MemberRef:.ctor
+  IL_0012: nop
+  IL_0013: ret
+
+TYPE Sign METHOD RequestFlag RVA 0x2944
+  IL_000c: nop
+  IL_000d: ldsfld token(0x04000006) Field:Instance
+  IL_0012: ldnull
+  IL_0013: call token(0x0A000012) MemberRef:op_Equality
+  IL_0018: stloc.0
+  IL_0019: ldloc.0
+  IL_001a: brfalse.s 45
+  IL_001c: nop
+  IL_001d: ldstr string token(0x70000231) 'ChallengeAPI object does not exist.'
+  IL_0022: call token(0x0A000025) MemberRef:LogError
+  IL_0027: nop
+  IL_0028: br 179
+  IL_002d: ldsfld token(0x04000006) Field:Instance
+  IL_0032: callvirt token(0x06000003) MethodDef:get_SessionReady
+  IL_0037: ldc.i4.0
+  IL_0038: ceq
+  IL_003a: stloc.1
+  IL_003b: ldloc.1
+  IL_003c: brfalse.s 76
+  IL_003e: nop
+  IL_003f: ldstr string token(0x70000279) 'The server session is not ready. Try again shortly.'
+  IL_0044: call token(0x0A00004C) MemberRef:LogWarning
+  IL_0049: nop
+  IL_004a: br.s 179
+  IL_004c: ldsfld token(0x04000006) Field:Instance
+  IL_0051: callvirt token(0x06000005) MethodDef:get_CollectedCoins
+  IL_0056: ldc.i4.s 10
+  IL_0058: clt
+  IL_005a: stloc.2
+  IL_005b: ldloc.2
+  IL_005c: brfalse.s 138
+  IL_005e: nop
+  IL_005f: ldstr string token(0x700002E1) 'Collect all coins first: '
+  IL_0064: ldstr string token(0x70000315) '{0}/10'
+  IL_0069: ldsfld token(0x04000006) Field:Instance
+  IL_006e: callvirt token(0x06000005) MethodDef:get_CollectedCoins
+  IL_0073: box token(0x0100002E)
+  IL_0078: call token(0x0A000048) MemberRef:Format
+  IL_007d: call token(0x0A000028) MemberRef:Concat
+  IL_0082: call token(0x0A000024) MemberRef:Log
+  IL_0087: nop
+  IL_0088: br.s 179
+  IL_008a: ldarg.0
+  IL_008b: ldc.i4.1
+  IL_008c: stfld token(0x04000027) Field:requestInProgress
+  IL_0091: ldstr string token(0x70000323) 'Reading the sign...'
+  IL_0096: call token(0x0A000024) MemberRef:Log
+  IL_009b: nop
+  IL_009c: ldsfld token(0x04000006) Field:Instance
+  IL_00a1: ldarg.0
+  IL_00a2: ldftn token(0x06000031) MethodDef:<RequestFlag>b__3_0
+  IL_00a8: newobj token(0x0A000047) MemberRef:.ctor
+  IL_00ad: callvirt token(0x0600000C) MethodDef:RequestFlag
+  IL_00b2: nop
+  IL_00b3: ret
+
+TYPE Sign METHOD .ctor RVA 0x2a50
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A00001D) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE SignInteraction METHOD .ctor RVA 0x2e2b
+  IL_0001: ldarg.0
+  IL_0002: ldc.i4.s 10
+  IL_0004: stfld token(0x0400002B) Field:requiredCoins
+  IL_0009: ldarg.0
+  IL_000a: ldc.r4 0.30000001192092896
+  IL_000f: stfld token(0x0400002C) Field:slideDuration
+  IL_0014: ldarg.0
+  IL_0015: ldc.r4 0.02500000037252903
+  IL_001a: stfld token(0x0400002D) Field:characterDelay
+  IL_001f: ldarg.0
+  IL_0020: call token(0x0A00001D) MemberRef:.ctor
+  IL_0025: nop
+  IL_0026: ret
+
+TYPE UnitySourceGeneratedAssemblyMonoScriptTypes_v1 METHOD .ctor RVA 0x2f41
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE StartResponse METHOD .ctor RVA 0x2f4a
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE CoinRequest METHOD .ctor RVA 0x2f53
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE CoinResponse METHOD .ctor RVA 0x2f5c
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE FinishRequest METHOD .ctor RVA 0x2f65
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE FinishResponse METHOD .ctor RVA 0x2f6e
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE <>c__DisplayClass20_0 METHOD .ctor RVA 0x2f77
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE <>c__DisplayClass20_0 METHOD <CollectCoinRequest>b__0 RVA 0x2f80
+  IL_000c: nop
+  IL_000d: ldarg.1
+  IL_000e: call token(0x2B000007)
+  IL_0013: stloc.0
+  IL_0014: ldloc.0
+  IL_0015: brfalse.s 31
+  IL_0017: ldloc.0
+  IL_0018: ldfld token(0x0400003F) Field:success
+  IL_001d: br.s 32
+  IL_001f: ldc.i4.0
+  IL_0020: stloc.1
+  IL_0021: ldloc.1
+  IL_0022: brfalse.s 87
+  IL_0024: nop
+  IL_0025: ldarg.0
+  IL_0026: ldfld token(0x04000047) Field:<>4__this
+  IL_002b: ldloc.0
+  IL_002c: ldfld token(0x04000040) Field:collected
+  IL_0031: call token(0x06000006) MethodDef:set_CollectedCoins
+  IL_0036: nop
+  IL_0037: ldloc.0
+  IL_0038: ldfld token(0x04000040) Field:collected
+  IL_003d: stsfld token(0x0400000B) Field:coinCount
+  IL_0042: ldarg.0
+  IL_0043: ldc.i4.1
+  IL_0044: stfld token(0x04000048) Field:accepted
+  IL_0049: ldarg.0
+  IL_004a: ldstr string token(0x70000722) 'Coin collected.'
+  IL_004f: stfld token(0x04000049) Field:message
+  IL_0054: nop
+  IL_0055: br.s 109
+  IL_0057: ldloc.0
+  IL_0058: ldnull
+  IL_0059: cgt.un
+  IL_005b: stloc.2
+  IL_005c: ldloc.2
+  IL_005d: brfalse.s 109
+  IL_005f: nop
+  IL_0060: ldarg.0
+  IL_0061: ldloc.0
+  IL_0062: ldfld token(0x04000042) Field:message
+  IL_0067: stfld token(0x04000049) Field:message
+  IL_006c: nop
+  IL_006d: ldarg.0
+  IL_006e: ldc.i4.1
+  IL_006f: stfld token(0x0400004A) Field:requestCompleted
+  IL_0074: ret
+
+TYPE <>c__DisplayClass20_0 METHOD <CollectCoinRequest>b__1 RVA 0x2ff5
+  IL_0001: nop
+  IL_0002: ldarg.0
+  IL_0003: ldarg.1
+  IL_0004: stfld token(0x04000049) Field:message
+  IL_0009: ldarg.0
+  IL_000a: ldc.i4.1
+  IL_000b: stfld token(0x0400004A) Field:requestCompleted
+  IL_0010: ret
+
+TYPE <>c__DisplayClass22_0 METHOD .ctor RVA 0x3006
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ret
+
+TYPE <>c__DisplayClass22_0 METHOD <FinishRequestCoroutine>b__0 RVA 0x3010
+  IL_000c: nop
+  IL_000d: ldarg.1
+  IL_000e: call token(0x2B000008)
+  IL_0013: stloc.0
+  IL_0014: ldloc.0
+  IL_0015: brfalse.s 31
+  IL_0017: ldloc.0
+  IL_0018: ldfld token(0x04000044) Field:success
+  IL_001d: br.s 32
+  IL_001f: ldc.i4.0
+  IL_0020: stloc.1
+  IL_0021: ldloc.1
+  IL_0022: brfalse.s 59
+  IL_0024: nop
+  IL_0025: ldarg.0
+  IL_0026: ldc.i4.1
+  IL_0027: stfld token(0x0400004B) Field:success
+  IL_002c: ldarg.0
+  IL_002d: ldloc.0
+  IL_002e: ldfld token(0x04000045) Field:flag
+  IL_0033: stfld token(0x0400004C) Field:resultMessage
+  IL_0038: nop
+  IL_0039: br.s 81
+  IL_003b: ldloc.0
+  IL_003c: ldnull
+  IL_003d: cgt.un
+  IL_003f: stloc.2
+  IL_0040: ldloc.2
+  IL_0041: brfalse.s 81
+  IL_0043: nop
+  IL_0044: ldarg.0
+  IL_0045: ldloc.0
+  IL_0046: ldfld token(0x04000046) Field:message
+  IL_004b: stfld token(0x0400004C) Field:resultMessage
+  IL_0050: nop
+  IL_0051: ldarg.0
+  IL_0052: ldc.i4.1
+  IL_0053: stfld token(0x0400004D) Field:requestCompleted
+  IL_0058: ret
+
+TYPE <>c__DisplayClass22_0 METHOD <FinishRequestCoroutine>b__1 RVA 0x3069
+  IL_0001: nop
+  IL_0002: ldarg.0
+  IL_0003: ldarg.1
+  IL_0004: stfld token(0x0400004C) Field:resultMessage
+  IL_0009: ldarg.0
+  IL_000a: ldc.i4.1
+  IL_000b: stfld token(0x0400004D) Field:requestCompleted
+  IL_0010: ret
+
+TYPE <CollectCoinRequest>d__20 METHOD .ctor RVA 0x307a
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ldarg.0
+  IL_0009: ldarg.1
+  IL_000a: stfld token(0x0400004E) Field:<>1__state
+  IL_000f: ret
+
+TYPE <CollectCoinRequest>d__20 METHOD MoveNext RVA 0x308c
+  IL_000c: ldarg.0
+  IL_000d: ldfld token(0x0400004E) Field:<>1__state
+  IL_0012: stloc.0
+  IL_0013: ldloc.0
+  IL_0014: brfalse.s 30
+  IL_0016: br.s 24
+  IL_0018: ldloc.0
+  IL_0019: ldc.i4.1
+  IL_001a: beq.s 32
+  IL_001c: br.s 37
+  IL_001e: br.s 39
+  IL_0020: br 243
+  IL_0025: ldc.i4.0
+  IL_0026: ret
+  IL_0027: ldarg.0
+  IL_0028: ldc.i4.m1
+  IL_0029: stfld token(0x0400004E) Field:<>1__state
+  IL_002e: ldarg.0
+  IL_002f: newobj token(0x06000045) MethodDef:.ctor
+  IL_0034: stfld token(0x04000053) Field:<>8__1
+  IL_0039: ldarg.0
+  IL_003a: ldfld token(0x04000053) Field:<>8__1
+  IL_003f: ldarg.0
+  IL_0040: ldfld token(0x04000052) Field:<>4__this
+  IL_0045: stfld token(0x04000047) Field:<>4__this
+  IL_004a: nop
+  IL_004b: ldarg.0
+  IL_004c: newobj token(0x06000041) MethodDef:.ctor
+  IL_0051: dup
+  IL_0052: ldarg.0
+  IL_0053: ldfld token(0x04000052) Field:<>4__this
+  IL_0058: ldfld token(0x0400000A) Field:sessionId
+  IL_005d: stfld token(0x0400003D) Field:sessionId
+  IL_0062: dup
+  IL_0063: ldarg.0
+  IL_0064: ldfld token(0x04000050) Field:coinId
+  IL_0069: stfld token(0x0400003E) Field:coinId
+  IL_006e: stfld token(0x04000054) Field:<requestData>5__2
+  IL_0073: ldarg.0
+  IL_0074: ldarg.0
+  IL_0075: ldfld token(0x04000054) Field:<requestData>5__2
+  IL_007a: call token(0x0A000056) MemberRef:ToJson
+  IL_007f: stfld token(0x04000055) Field:<json>5__3
+  IL_0084: ldarg.0
+  IL_0085: ldfld token(0x04000053) Field:<>8__1
+  IL_008a: ldc.i4.0
+  IL_008b: stfld token(0x0400004A) Field:requestCompleted
+  IL_0090: ldarg.0
+  IL_0091: ldfld token(0x04000053) Field:<>8__1
+  IL_0096: ldc.i4.0
+  IL_0097: stfld token(0x04000048) Field:accepted
+  IL_009c: ldarg.0
+  IL_009d: ldfld token(0x04000053) Field:<>8__1
+  IL_00a2: ldstr string token(0x70000742) 'Server error.'
+  IL_00a7: stfld token(0x04000049) Field:message
+  IL_00ac: ldarg.0
+  IL_00ad: ldarg.0
+  IL_00ae: ldfld token(0x04000052) Field:<>4__this
+  IL_00b3: ldstr string token(0x7000075E) '/api/session/coin'
+  IL_00b8: ldarg.0
+  IL_00b9: ldfld token(0x04000055) Field:<json>5__3
+  IL_00be: ldarg.0
+  IL_00bf: ldfld token(0x04000053) Field:<>8__1
+  IL_00c4: ldftn token(0x06000046) MethodDef:<CollectCoinRequest>b__0
+  IL_00ca: newobj token(0x0A000057) MemberRef:.ctor
+  IL_00cf: ldarg.0
+  IL_00d0: ldfld token(0x04000053) Field:<>8__1
+  IL_00d5: ldftn token(0x06000047) MethodDef:<CollectCoinRequest>b__1
+  IL_00db: newobj token(0x0A000057) MemberRef:.ctor
+  IL_00e0: call token(0x0600000E) MethodDef:PostJson
+  IL_00e5: stfld token(0x0400004F) Field:<>2__current
+  IL_00ea: ldarg.0
+  IL_00eb: ldc.i4.1
+  IL_00ec: stfld token(0x0400004E) Field:<>1__state
+  IL_00f1: ldc.i4.1
+  IL_00f2: ret
+  IL_00f3: ldarg.0
+  IL_00f4: ldc.i4.m1
+  IL_00f5: stfld token(0x0400004E) Field:<>1__state
+  IL_00fa: ldarg.0
+  IL_00fb: ldfld token(0x04000053) Field:<>8__1
+  IL_0100: ldfld token(0x0400004A) Field:requestCompleted
+  IL_0105: ldc.i4.0
+  IL_0106: ceq
+  IL_0108: stloc.1
+  IL_0109: ldloc.1
+  IL_010a: brfalse.s 284
+  IL_010c: ldarg.0
+  IL_010d: ldfld token(0x04000053) Field:<>8__1
+  IL_0112: ldstr string token(0x70000782) 'No response from server.'
+  IL_0117: stfld token(0x04000049) Field:message
+  IL_011c: ldarg.0
+  IL_011d: ldfld token(0x04000051) Field:callback
+  IL_0122: dup
+  IL_0123: brtrue.s 296
+  IL_0125: pop
+  IL_0126: br.s 324
+  IL_0128: ldarg.0
+  IL_0129: ldfld token(0x04000053) Field:<>8__1
+  IL_012e: ldfld token(0x04000048) Field:accepted
+  IL_0133: ldarg.0
+  IL_0134: ldfld token(0x04000053) Field:<>8__1
+  IL_0139: ldfld token(0x04000049) Field:message
+  IL_013e: callvirt token(0x0A000022) MemberRef:Invoke
+  IL_0143: nop
+  IL_0144: ldc.i4.0
+  IL_0145: ret
+
+TYPE <FinishRequestCoroutine>d__22 METHOD .ctor RVA 0x31e9
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ldarg.0
+  IL_0009: ldarg.1
+  IL_000a: stfld token(0x04000056) Field:<>1__state
+  IL_000f: ret
+
+TYPE <FinishRequestCoroutine>d__22 METHOD MoveNext RVA 0x31fc
+  IL_000c: ldarg.0
+  IL_000d: ldfld token(0x04000056) Field:<>1__state
+  IL_0012: stloc.0
+  IL_0013: ldloc.0
+  IL_0014: brfalse.s 30
+  IL_0016: br.s 24
+  IL_0018: ldloc.0
+  IL_0019: ldc.i4.1
+  IL_001a: beq.s 32
+  IL_001c: br.s 37
+  IL_001e: br.s 39
+  IL_0020: br 214
+  IL_0025: ldc.i4.0
+  IL_0026: ret
+  IL_0027: ldarg.0
+  IL_0028: ldc.i4.m1
+  IL_0029: stfld token(0x04000056) Field:<>1__state
+  IL_002e: ldarg.0
+  IL_002f: newobj token(0x06000048) MethodDef:.ctor
+  IL_0034: stfld token(0x0400005A) Field:<>8__1
+  IL_0039: nop
+  IL_003a: ldarg.0
+  IL_003b: newobj token(0x06000043) MethodDef:.ctor
+  IL_0040: dup
+  IL_0041: ldarg.0
+  IL_0042: ldfld token(0x04000059) Field:<>4__this
+  IL_0047: ldfld token(0x0400000A) Field:sessionId
+  IL_004c: stfld token(0x04000043) Field:sessionId
+  IL_0051: stfld token(0x0400005B) Field:<requestData>5__2
+  IL_0056: ldarg.0
+  IL_0057: ldarg.0
+  IL_0058: ldfld token(0x0400005B) Field:<requestData>5__2
+  IL_005d: call token(0x0A000056) MemberRef:ToJson
+  IL_0062: stfld token(0x0400005C) Field:<json>5__3
+  IL_0067: ldarg.0
+  IL_0068: ldfld token(0x0400005A) Field:<>8__1
+  IL_006d: ldc.i4.0
+  IL_006e: stfld token(0x0400004D) Field:requestCompleted
+  IL_0073: ldarg.0
+  IL_0074: ldfld token(0x0400005A) Field:<>8__1
+  IL_0079: ldc.i4.0
+  IL_007a: stfld token(0x0400004B) Field:success
+  IL_007f: ldarg.0
+  IL_0080: ldfld token(0x0400005A) Field:<>8__1
+  IL_0085: ldstr string token(0x70000742) 'Server error.'
+  IL_008a: stfld token(0x0400004C) Field:resultMessage
+  IL_008f: ldarg.0
+  IL_0090: ldarg.0
+  IL_0091: ldfld token(0x04000059) Field:<>4__this
+  IL_0096: ldstr string token(0x700007B4) '/api/session/finish'
+  IL_009b: ldarg.0
+  IL_009c: ldfld token(0x0400005C) Field:<json>5__3
+  IL_00a1: ldarg.0
+  IL_00a2: ldfld token(0x0400005A) Field:<>8__1
+  IL_00a7: ldftn token(0x06000049) MethodDef:<FinishRequestCoroutine>b__0
+  IL_00ad: newobj token(0x0A000057) MemberRef:.ctor
+  IL_00b2: ldarg.0
+  IL_00b3: ldfld token(0x0400005A) Field:<>8__1
+  IL_00b8: ldftn token(0x0600004A) MethodDef:<FinishRequestCoroutine>b__1
+  IL_00be: newobj token(0x0A000057) MemberRef:.ctor
+  IL_00c3: call token(0x0600000E) MethodDef:PostJson
+  IL_00c8: stfld token(0x04000057) Field:<>2__current
+  IL_00cd: ldarg.0
+  IL_00ce: ldc.i4.1
+  IL_00cf: stfld token(0x04000056) Field:<>1__state
+  IL_00d4: ldc.i4.1
+  IL_00d5: ret
+  IL_00d6: ldarg.0
+  IL_00d7: ldc.i4.m1
+  IL_00d8: stfld token(0x04000056) Field:<>1__state
+  IL_00dd: ldarg.0
+  IL_00de: ldfld token(0x0400005A) Field:<>8__1
+  IL_00e3: ldfld token(0x0400004D) Field:requestCompleted
+  IL_00e8: ldc.i4.0
+  IL_00e9: ceq
+  IL_00eb: stloc.1
+  IL_00ec: ldloc.1
+  IL_00ed: brfalse.s 255
+  IL_00ef: ldarg.0
+  IL_00f0: ldfld token(0x0400005A) Field:<>8__1
+  IL_00f5: ldstr string token(0x70000782) 'No response from server.'
+  IL_00fa: stfld token(0x0400004C) Field:resultMessage
+  IL_00ff: ldarg.0
+  IL_0100: ldfld token(0x04000058) Field:callback
+  IL_0105: dup
+  IL_0106: brtrue.s 267
+  IL_0108: pop
+  IL_0109: br.s 295
+  IL_010b: ldarg.0
+  IL_010c: ldfld token(0x0400005A) Field:<>8__1
+  IL_0111: ldfld token(0x0400004B) Field:success
+  IL_0116: ldarg.0
+  IL_0117: ldfld token(0x0400005A) Field:<>8__1
+  IL_011c: ldfld token(0x0400004C) Field:resultMessage
+  IL_0121: callvirt token(0x0A000022) MemberRef:Invoke
+  IL_0126: nop
+  IL_0127: ldc.i4.0
+  IL_0128: ret
+
+TYPE <PostJson>d__23 METHOD .ctor RVA 0x333c
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ldarg.0
+  IL_0009: ldarg.1
+  IL_000a: stfld token(0x0400005D) Field:<>1__state
+  IL_000f: ret
+
+TYPE <PostJson>d__23 METHOD MoveNext RVA 0x338c
+  IL_000c: ldarg.0
+  IL_000d: ldfld token(0x0400005D) Field:<>1__state
+  IL_0012: stloc.1
+  IL_0013: ldloc.1
+  IL_0014: brfalse.s 30
+  IL_0016: br.s 24
+  IL_0018: ldloc.1
+  IL_0019: ldc.i4.1
+  IL_001a: beq.s 32
+  IL_001c: br.s 37
+  IL_001e: br.s 44
+  IL_0020: br 234
+  IL_0025: ldc.i4.0
+  IL_0026: stloc.0
+  IL_0027: leave 438
+  IL_002c: ldarg.0
+  IL_002d: ldc.i4.m1
+  IL_002e: stfld token(0x0400005D) Field:<>1__state
+  IL_0033: nop
+  IL_0034: ldarg.0
+  IL_0035: call token(0x0A000059) MemberRef:get_UTF8
+  IL_003a: ldarg.0
+  IL_003b: ldfld token(0x04000060) Field:json
+  IL_0040: callvirt token(0x0A00005A) MemberRef:GetBytes
+  IL_0045: stfld token(0x04000064) Field:<body>5__1
+  IL_004a: ldarg.0
+  IL_004b: ldarg.0
+  IL_004c: ldfld token(0x04000063) Field:<>4__this
+  IL_0051: ldfld token(0x04000007) Field:serverUrl
+  IL_0056: ldc.i4.s 47
+  IL_0058: callvirt token(0x0A00005B) MemberRef:TrimEnd
+  IL_005d: ldarg.0
+  IL_005e: ldfld token(0x0400005F) Field:endpoint
+  IL_0063: call token(0x0A000028) MemberRef:Concat
+  IL_0068: ldstr string token(0x700007DC) 'POST'
+  IL_006d: newobj token(0x0A00005C) MemberRef:.ctor
+  IL_0072: stfld token(0x04000065) Field:<request>5__2
+  IL_0077: ldarg.0
+  IL_0078: ldc.i4.s -3
+  IL_007a: stfld token(0x0400005D) Field:<>1__state
+  IL_007f: ldarg.0
+  IL_0080: ldfld token(0x04000065) Field:<request>5__2
+  IL_0085: ldarg.0
+  IL_0086: ldfld token(0x04000064) Field:<body>5__1
+  IL_008b: newobj token(0x0A00005D) MemberRef:.ctor
+  IL_0090: callvirt token(0x0A00005E) MemberRef:set_uploadHandler
+  IL_0095: nop
+  IL_0096: ldarg.0
+  IL_0097: ldfld token(0x04000065) Field:<request>5__2
+  IL_009c: newobj token(0x0A00005F) MemberRef:.ctor
+  IL_00a1: callvirt token(0x0A000060) MemberRef:set_downloadHandler
+  IL_00a6: nop
+  IL_00a7: ldarg.0
+  IL_00a8: ldfld token(0x04000065) Field:<request>5__2
+  IL_00ad: ldstr string token(0x700007E6) 'Content-Type'
+  IL_00b2: ldstr string token(0x70000800) 'application/json'
+  IL_00b7: callvirt token(0x0A000061) MemberRef:SetRequestHeader
+  IL_00bc: nop
+  IL_00bd: ldarg.0
+  IL_00be: ldfld token(0x04000065) Field:<request>5__2
+  IL_00c3: ldc.i4.s 10
+  IL_00c5: callvirt token(0x0A000062) MemberRef:set_timeout
+  IL_00ca: nop
+  IL_00cb: ldarg.0
+  IL_00cc: ldarg.0
+  IL_00cd: ldfld token(0x04000065) Field:<request>5__2
+  IL_00d2: callvirt token(0x0A000063) MemberRef:SendWebRequest
+  IL_00d7: stfld token(0x0400005E) Field:<>2__current
+  IL_00dc: ldarg.0
+  IL_00dd: ldc.i4.1
+  IL_00de: stfld token(0x0400005D) Field:<>1__state
+  IL_00e3: ldc.i4.1
+  IL_00e4: stloc.0
+  IL_00e5: leave 438
+  IL_00ea: ldarg.0
+  IL_00eb: ldc.i4.s -3
+  IL_00ed: stfld token(0x0400005D) Field:<>1__state
+  IL_00f2: ldarg.0
+  IL_00f3: ldarg.0
+  IL_00f4: ldfld token(0x04000065) Field:<request>5__2
+  IL_00f9: callvirt token(0x0A000064) MemberRef:get_downloadHandler
+  IL_00fe: callvirt token(0x0A000065) MemberRef:get_text
+  IL_0103: stfld token(0x04000066) Field:<response>5__3
+  IL_0108: ldarg.0
+  IL_0109: ldfld token(0x04000065) Field:<request>5__2
+  IL_010e: callvirt token(0x0A000066) MemberRef:get_result
+  IL_0113: ldc.i4.1
+  IL_0114: ceq
+  IL_0116: stloc.2
+  IL_0117: ldloc.2
+  IL_0118: brfalse.s 310
+  IL_011a: nop
+  IL_011b: ldarg.0
+  IL_011c: ldfld token(0x04000061) Field:onSuccess
+  IL_0121: dup
+  IL_0122: brtrue.s 295
+  IL_0124: pop
+  IL_0125: br.s 307
+  IL_0127: ldarg.0
+  IL_0128: ldfld token(0x04000066) Field:<response>5__3
+  IL_012d: callvirt token(0x0A000067) MemberRef:Invoke
+  IL_0132: nop
+  IL_0133: nop
+  IL_0134: br.s 417
+  IL_0136: nop
+  IL_0137: ldstr string token(0x70000822) 'Server request failed: {0} {1}'
+  IL_013c: ldarg.0
+  IL_013d: ldfld token(0x04000065) Field:<request>5__2
+  IL_0142: callvirt token(0x0A000068) MemberRef:get_responseCode
+  IL_0147: box token(0x01000046)
+  IL_014c: ldarg.0
+  IL_014d: ldfld token(0x04000066) Field:<response>5__3
+  IL_0152: call token(0x0A00004B) MemberRef:Format
+  IL_0157: call token(0x0A000025) MemberRef:LogError
+  IL_015c: nop
+  IL_015d: ldarg.0
+  IL_015e: ldfld token(0x04000066) Field:<response>5__3
+  IL_0163: call token(0x0A000069) MemberRef:IsNullOrWhiteSpace
+  IL_0168: ldc.i4.0
+  IL_0169: ceq
+  IL_016b: stloc.3
+  IL_016c: ldloc.3
+  IL_016d: brfalse.s 393
+  IL_016f: ldarg.0
+  IL_0170: ldfld token(0x04000061) Field:onSuccess
+  IL_0175: dup
+  IL_0176: brtrue.s 379
+  IL_0178: pop
+  IL_0179: br.s 391
+  IL_017b: ldarg.0
+  IL_017c: ldfld token(0x04000066) Field:<response>5__3
+  IL_0181: callvirt token(0x0A000067) MemberRef:Invoke
+  IL_0186: nop
+  IL_0187: br.s 416
+  IL_0189: ldarg.0
+  IL_018a: ldfld token(0x04000062) Field:onError
+  IL_018f: dup
+  IL_0190: brtrue.s 405
+  IL_0192: pop
+  IL_0193: br.s 416
+  IL_0195: ldstr string token(0x70000860) 'Cannot connect to challenge server.'
+  IL_019a: callvirt token(0x0A000067) MemberRef:Invoke
+  IL_019f: nop
+  IL_01a0: nop
+  IL_01a1: ldc.i4.0
+  IL_01a2: stloc.0
+  IL_01a3: br.s 421
+  IL_01a5: ldarg.0
+  IL_01a6: call token(0x0600005A) MethodDef:<>m__Finally1
+  IL_01ab: nop
+  IL_01ac: leave.s 438
+  IL_01ae: ldarg.0
+  IL_01af: call token(0x06000058) MethodDef:System.IDisposable.Dispose
+  IL_01b4: nop
+  IL_01b5: endfinally
+  IL_01b6: ldloc.0
+  IL_01b7: ret
+
+TYPE <StartServerSession>d__18 METHOD .ctor RVA 0x3594
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ldarg.0
+  IL_0009: ldarg.1
+  IL_000a: stfld token(0x04000067) Field:<>1__state
+  IL_000f: ret
+
+TYPE <StartServerSession>d__18 METHOD MoveNext RVA 0x35a8
+  IL_000c: ldarg.0
+  IL_000d: ldfld token(0x04000067) Field:<>1__state
+  IL_0012: stloc.0
+  IL_0013: ldloc.0
+  IL_0014: brfalse.s 30
+  IL_0016: br.s 24
+  IL_0018: ldloc.0
+  IL_0019: ldc.i4.1
+  IL_001a: beq.s 32
+  IL_001c: br.s 34
+  IL_001e: br.s 36
+  IL_0020: br.s 130
+  IL_0022: ldc.i4.0
+  IL_0023: ret
+  IL_0024: ldarg.0
+  IL_0025: ldc.i4.m1
+  IL_0026: stfld token(0x04000067) Field:<>1__state
+  IL_002b: nop
+  IL_002c: ldarg.0
+  IL_002d: ldfld token(0x04000069) Field:<>4__this
+  IL_0032: ldc.i4.0
+  IL_0033: call token(0x06000004) MethodDef:set_SessionReady
+  IL_0038: nop
+  IL_0039: ldarg.0
+  IL_003a: ldfld token(0x04000069) Field:<>4__this
+  IL_003f: ldc.i4.0
+  IL_0040: call token(0x06000006) MethodDef:set_CollectedCoins
+  IL_0045: nop
+  IL_0046: ldc.i4.0
+  IL_0047: stsfld token(0x0400000B) Field:coinCount
+  IL_004c: ldarg.0
+  IL_004d: ldarg.0
+  IL_004e: ldfld token(0x04000069) Field:<>4__this
+  IL_0053: ldstr string token(0x700008A8) '/api/session/start'
+  IL_0058: ldstr string token(0x700008CE) '{}'
+  IL_005d: ldarg.0
+  IL_005e: ldfld token(0x04000069) Field:<>4__this
+  IL_0063: ldftn token(0x06000010) MethodDef:<StartServerSession>b__18_0
+  IL_0069: newobj token(0x0A000057) MemberRef:.ctor
+  IL_006e: ldnull
+  IL_006f: call token(0x0600000E) MethodDef:PostJson
+  IL_0074: stfld token(0x04000068) Field:<>2__current
+  IL_0079: ldarg.0
+  IL_007a: ldc.i4.1
+  IL_007b: stfld token(0x04000067) Field:<>1__state
+  IL_0080: ldc.i4.1
+  IL_0081: ret
+  IL_0082: ldarg.0
+  IL_0083: ldc.i4.m1
+  IL_0084: stfld token(0x04000067) Field:<>1__state
+  IL_0089: ldc.i4.0
+  IL_008a: ret
+
+TYPE <AnimateDialogue>d__20 METHOD .ctor RVA 0x364a
+  IL_0001: ldarg.0
+  IL_0002: call token(0x0A000055) MemberRef:.ctor
+  IL_0007: nop
+  IL_0008: ldarg.0
+  IL_0009: ldarg.1
+  IL_000a: stfld token(0x0400006A) Field:<>1__state
+  IL_000f: ret
+

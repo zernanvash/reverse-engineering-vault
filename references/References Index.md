@@ -4,6 +4,8 @@ Long-form source and offline reference material.
 
 ## Local References
 
+- [IDA Pro Cheat Sheet](../tools/IDA%20Pro%20Cheat%20Sheet.md)
+- [SQL Binary Querying Cheat Sheet (idasql, ghidrasql, libxsql)](../tools/SQL%20Binary%20Querying%20Cheat%20Sheet.md)
 - [Guide to x86 Assembly](Guide%20to%20x86%20Assembly.html)
 - [Linux x86_64 syscall table](Linux%20System%20Call%20Table%20for%20x86%2064%20-%20Ryan%20A.%20Chapman.html)
 - [Local Linux Enumeration & Privilege Escalation](Local%20Linux%20Enumeration%20%26%20Privilege%20Escalation.md)

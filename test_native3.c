@@ -1,0 +1,119 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <sys/mman.h>
+
+typedef void (__attribute__((ms_abi)) *func_1n_t)(void **mem, uint32_t *r0, uint32_t *r1, uint32_t *r2);
+typedef void (__attribute__((ms_abi)) *func_i5_t)(void **mem, uint32_t *r0, uint32_t *r1, uint32_t *r2);
+typedef void (__attribute__((ms_abi)) *func_th3_t)(void **mem, uint32_t *r0, uint32_t *r1, uint32_t *r2);
+typedef void (__attribute__((ms_abi)) *func_fl4g_t)(void **mem, uint32_t *r0, uint32_t *r1, uint32_t *r2);
+typedef void (__attribute__((ms_abi)) *func_d4rk_t)(void **mem, uint32_t *r0, uint32_t *r1, uint32_t *r2);
+typedef void (__attribute__((ms_abi)) *func_h1dden_t)(void **mem, uint32_t *r0, uint32_t *r1, uint32_t *r2);
+
+func_1n_t func_1n;
+func_i5_t func_i5;
+func_th3_t func_th3_;
+func_fl4g_t func_fl4g;
+func_d4rk_t func_d4rk;
+func_h1dden_t func_h1dden;
+
+uint32_t ror(uint32_t val, uint32_t bits) {
+    bits &= 31;
+    return (val >> bits) | (val << (32 - bits));
+}
+
+uint32_t rol(uint32_t val, uint32_t bits) {
+    bits &= 31;
+    return (val << bits) | (val >> (32 - bits));
+}
+
+uint32_t run_iteration(int i, uint32_t val, uint32_t *r2_ref, void **mem_ptr) {
+    uint32_t r0 = val;
+    uint32_t r1 = i;
+    uint32_t r2 = *r2_ref;
+    uint32_t r3, r4, r5;
+    
+    func_1n(mem_ptr, &r0, &r1, &r2);
+    r3 = r1 * r2;
+    func_i5(mem_ptr, &r0, &r1, &r2);
+    r3 = r3 + r2;
+    r0 = r0 ^ r3;
+    
+    for (int j = 0; j < 8; j++) {
+        uint32_t *memory = *mem_ptr;
+        uint32_t r3_inner = r1 * memory[1536 / 4];
+        
+        func_th3_(mem_ptr, &r0, &r1, &r2);
+        r4 = j * r2;
+        r3_inner = r3_inner + r4;
+        
+        func_fl4g(mem_ptr, &r0, &r1, &r2);
+        r3_inner = r3_inner + r2;
+        r0 = r0 + r3_inner;
+        
+        r0 = rol(r0, r1 * 3 + j + 5);
+        
+        int r6;
+        if (j == 5 || j == 6 || j == 7) {
+            r6 = j - 4;
+        } else {
+            r6 = j + 1;
+        }
+        r0 = r0 ^ (r0 >> (r6 & 31));
+        
+        r2 = 386786154;
+        func_d4rk(mem_ptr, &r0, &r1, &r2);
+        
+        r4 = (r0 & r2) << 1;
+        r5 = (r0 & -1431655766) >> 1;
+        r0 = r4 ^ r5;
+        
+        r0 = r0 * 5;
+        r0 = r0 + j * 7;
+        r0 = r0 + 924427569;
+        
+        r0 = ror(r0, j * 3 + r1 + 7);
+        
+        r0 = r0 ^ ((r0 << 5) & 0xF0F0F0F0);
+        
+        r2 = 1024;
+        printf("j=%d: before __h1dden r2=%d\n", j, r2);
+        func_h1dden(mem_ptr, &r0, &r1, &r2);
+        printf("j=%d: after __h1dden r2=0x%x\n", j, r2);
+        
+        r4 = j * 286331153;
+        r4 = r4 ^ -1640531527;
+        r0 = r0 ^ r4;
+        
+        r5 = (r3_inner >> 27) & 31;
+        r0 = rol(r0, r5);
+    }
+    
+    *r2_ref = r2;
+    return r0;
+}
+
+int main() {
+    FILE *f = fopen("RE-Targets/cimple/artifacts/CimpleNative_decompressed_sec1.bin", "rb");
+    void *base = mmap(NULL, 0x100000, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    fread((char*)base + 0x1000, 1, 0x8000, f);
+    fclose(f);
+    
+    func_1n = (func_1n_t)((char*)base + 0x1a80);
+    func_i5 = (func_i5_t)((char*)base + 0x1870);
+    func_th3_ = (func_th3_t)((char*)base + 0x1440);
+    func_fl4g = (func_fl4g_t)((char*)base + 0x17c0);
+    func_d4rk = (func_d4rk_t)((char*)base + 0x1c90);
+    func_h1dden = (func_h1dden_t)((char*)base + 0x1920);
+    
+    uint32_t memory[0x10000 / 4] = {0};
+    memory[1536 / 4] = 121344 ^ 0x9A20FF67; // 0x9A1F25A7
+    memory[1552 / 4] = -1665386388; // 0x9CBB22EC
+    memory[1568 / 4] = -1489153880; // 0xa73b70a8
+    void *mem_ptr = memory;
+    
+    uint32_t r2_state = 4;
+    uint32_t res = run_iteration(0, 0x616c66, &r2_state, &mem_ptr);
+    return 0;
+}

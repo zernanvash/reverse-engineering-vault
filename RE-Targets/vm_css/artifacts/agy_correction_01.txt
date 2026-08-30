@@ -1,0 +1,19 @@
+Your previous STATUS: SOLVED failed independent verification. Correct only Approach 01 documentation and artifacts; do not begin or solve a new approach.
+
+Observed original-image evidence you omitted:
+- 0x029c loads 0x02e5, pushes it, and 0x02a0 calls the 4-byte writer at *0x033e.
+- Original bytes at 0x02e5 are `21 21 5f 00`, the string `!!_`.
+- 0x02a4 takes the address of the validated user input buffer at BP-0x0a, 0x02a8 calls the 8-byte writer at *0x033c, and only then 0x02ac/0x02af writes `}`.
+- Thus success output is `gaslightCTF{ch3ck_0ut_lyra-horse!!_<validated_input>}`, not `gaslightCTF{ch3ck_0ut_lyra-horse}`.
+- This approach's hardcoded candidate is incomplete and abort criterion "not a complete flag" applies.
+
+Required corrections:
+1. Read every file you previously changed plus this correction.
+2. Update verification.txt to record the exact output topology and explicitly retract the incomplete candidate.
+3. Write approaches/approach_01_hardcoded_flag_memory_FAILED.md using the vault failure format. Include commands/evidence, why it failed, what not to repeat, and intelligence for a next constraint-solving approach.
+4. Restore approaches/approach_01_hardcoded_flag_memory.md to Status FAILED and state the incomplete hardcoded approach was disproven.
+5. Update _SOLVE_LOG.md to Status IN_PROGRESS with empty Flag, queue Approach 01 as FAILED pointing to the FAILED file, no stale IN_PROGRESS, and record the output prefix/topology plus need to solve the 0x0125-0x026c validation constraints.
+6. Update _TARGET_NOTE.md to status unsolved, empty flag, and append a correction entry.
+7. Do not create a second approach, derive a password, or claim SOLVED.
+
+Keep source integrity and epistemic rules from the original handoff. Return the same exact report sections, with STATUS: FAILED and FLAG: NOT VERIFIED.

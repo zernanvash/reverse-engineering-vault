@@ -1,0 +1,9 @@
+{
+  "name": "awasmsafe",
+  "version": "1.0.0",
+  "description": "",
+  "license": "",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js"
+}

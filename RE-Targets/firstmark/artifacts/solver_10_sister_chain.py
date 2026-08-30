@@ -1,0 +1,41 @@
+import sys
+
+# Extracted keys from .rodata
+KEY1 = [0x03, 0x07, 0x01, 0x05, 0x02, 0x06, 0x04, 0x00, 0x03, 0x07, 0x01, 0x05, 0x02, 0x06, 0x04, 0x00]
+KEY2 = [0x03, 0x02, 0x03, 0x02, 0x05, 0x07, 0x02, 0x03, 0x05, 0x07, 0x02, 0x03, 0x05, 0x07, 0x02, 0x03]
+KEY3 = [0x11, 0x7a, 0x35, 0x90, 0x7e, 0x88, 0xb0, 0x59, 0x79, 0x7f, 0x56, 0x6a, 0x3a, 0x10, 0xe9, 0x05]
+
+# Required intermediate stream entering Rune 3 (a0_in_c)
+a0_in_c = [0xb4, 0xcf, 0x4e, 0xef, 0xcb, 0x76, 0x4e, 0xe1, 0x80, 0x06, 0x29, 0x15, 0x44, 0x6a, 0xd3, 0xfc]
+
+phrase = b" keep your steel"
+
+print("--- Testing Sister Challenge (Cinderbound) Inversion Models ---")
+
+# Model A: Cinderbound style on a0_in_c
+# c = b ^ key ^ ((i * 13) & 0xff); key = (key + c) & 0xff
+key = 90
+res_a = []
+for i, b in enumerate(a0_in_c):
+    c = b ^ key ^ ((i * 13) & 0xff)
+    res_a.append(c)
+    key = (key + c) & 0xff
+
+print("Model A (Cinderbound transform on a0_in_c):", bytes(res_a))
+
+# Model B: Cinderbound key-mixing with KEY1 & KEY2
+key = 90
+res_b = []
+for i, b in enumerate(a0_in_c):
+    k1 = KEY1[i] & 7
+    k2 = KEY2[i]
+    c = (b ^ key ^ k1 ^ k2) & 0xff
+    res_b.append(c)
+    key = (key + c) & 0xff
+
+print("Model B (Cinderbound key-mix):", bytes(res_b))
+
+# Model C: Inverse XOR with phrase bytes
+res_c = [b ^ p for b, p in zip(a0_in_c, phrase)]
+print("Model C (XOR with phrase):", bytes(res_c))
+

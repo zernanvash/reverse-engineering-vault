@@ -289,6 +289,7 @@ Scroll down only when you need them. Each hint gives you a starting direction wi
 - [Reverse Engineering Playbook](Reverse%20Engineering%20Playbook.md)
 - [IDA Pro Cheat Sheet](tools/IDA%20Pro%20Cheat%20Sheet.md)
 - [Ghidra Cheat Sheet](tools/Ghidra%20Cheat%20Sheet.md)
+- [SQL Binary Querying Cheat Sheet](tools/SQL%20Binary%20Querying%20Cheat%20Sheet.md)
 - [x64dbg Cheat Sheet](tools/x64dbg%20Cheat%20Sheet.md)
 - [GDB (gef) Cheat Sheet](tools/GDB%20Cheat%20Sheet.md)
 - [REV Python Toolkit](tools/REV%20Python%20Toolkit.md)

@@ -3,7 +3,7 @@
 Vault root: `~/reverse-engineering-vault`
 Python venv: `source ~/reversing-env/bin/activate` — activate before every Python tool or solver run.
 
-This is a portable reverse engineering workspace for legal CTF, crackme, malware-lab, and training binaries on Windows WSL (Ubuntu) using OpenCode, Ghidra, GhidraMCP.
+This is a portable reverse engineering workspace for legal CTF, crackme, malware-lab, and training binaries on Windows WSL (Ubuntu) using OpenCode, Ghidra, GhidraMCP, IDA Pro, IDASQL, ghidrasql, and libxsql.
 
 Root vault policies apply when this folder is merged back into the full vault.
 
@@ -15,7 +15,8 @@ Save tokens on every command invocation.
 
 - Prefer `rtk` wrappers for command output (`rtk ls`, `rtk read`, `rtk git`, `rtk rg`, `rtk diff`, `rtk curl`, etc.) whenever a wrapped form exists and preserves the needed information. RTK is installed at `~/.local/bin/rtk`.
 - For big disassembly dumps, prefer `rtk read`/`rtk rg` or targeted `objdump --no-show-raw-insn` slices instead of full raw output.
-- Use GhidraMCP for binary analysis before falling back to raw CLI disassembly. If no Ghidra instance is running, start/request one and import the target; see the GhidraMCP Workflow section.
+- Use GhidraMCP, IDASQL, or ghidrasql for binary analysis before falling back to raw CLI disassembly. If no Ghidra or IDA instance is running, start/request one or use standalone IDASQL/ghidrasql CLI; see the GhidraMCP & IDASQL/ghidrasql Workflow sections.
+- IDASQL and ghidrasql expose binary database disassemblies, decompilations, xrefs, strings, and types via standard SQLite virtual tables (powered by libxsql).
 - Do not let token-saving shortcuts weaken evidence: any filtered output must still capture offsets, addresses, and constants needed for analysis.
 
 ---
@@ -125,6 +126,17 @@ agy is the preferred implementation path, not a mandatory dependency. When deleg
 agy --dangerously-skip-permissions --model gemini-3.6-flash-low --mode accept-edits -p "<handoff>"
 ```
 
+Use `references/AGY_RE_IMPLEMENTATION_HANDOFF.md` as the mandatory base prompt.
+Fill every `<REQUIRED: ...>` field with target-specific evidence before invoking
+agy. Do not send the template with unresolved placeholders. The target-specific
+prompt may remove irrelevant tool sections, but it must retain the tool discovery,
+source-integrity, epistemic, verification, documentation, and return-format gates.
+
+The BUILD agent must not assume that Codex-visible MCP tools are visible inside
+agy. The handoff must tell agy how to probe the relevant local service or CLI with
+one harmless query and must name a permitted fallback. A configured MCP entry is
+not evidence that its backend application is running.
+
 The handoff prompt MUST include:
 
 1. **Target identity**: exact binary path and target name
@@ -142,6 +154,9 @@ Rules for the handoff:
 - Tell agy to save artifacts before running them (no blind execution).
 - Tell agy never to modify `_source_crackmesone/`.
 - Require agy to return commands run, evidence discovered, and verification results.
+- Require one of four explicit statuses: `SOLVED`, `FAILED`, `BLOCKED`, or
+  `IMPLEMENTED_UNVERIFIED`. Only authoritative binary/checker verification permits
+  `SOLVED`; a plausible string, local mock response, or solver candidate does not.
 
 ### Direct Implementation Fallback
 
@@ -455,6 +470,29 @@ If GhidraMCP output is incomplete or uncertain, record what is missing in the ap
 
 ---
 
+## IDASQL & ghidrasql Workflow (libxsql Engine)
+
+When analyzing binaries using IDA Pro or Ghidra, leverage **libxsql**-powered SQL interfaces (`idasql` and `ghidrasql`) for rapid, structured database querying and annotation.
+
+### IDASQL Workflow (IDA Pro)
+- Standalone CLI: `idasql -s <database.i64> -q "<SQL>"`
+- IDA GUI plugin: Run SQL directly via the `idasql>` dropdown prompt.
+- Exposes 30+ virtual tables: `funcs`, `xrefs`, `strings`, `disasm`, `decomp`, `decomp_lvars`, `types`, `imports`, `exports`.
+- Supports read & write operations: rename functions/variables (`UPDATE funcs SET name=...`), retype variables (`UPDATE decomp_lvars SET type=...`), apply struct/union offsets.
+- Detailed agent prompt runbook: `tools/idasql/prompts/idasql_agent.md`.
+
+### ghidrasql Workflow (Ghidra)
+- Connects to live Ghidra session via `LibGhidraHost` HTTP server (default port `18080`).
+- Standalone CLI: `ghidrasql --url http://127.0.0.1:18080 -q "<SQL>"`.
+- Exposes Ghidra program database virtual tables for querying functions, xrefs, decompilation, strings, and variable signatures.
+- Detailed agent prompt runbook: `tools/ghidrasql/prompts/ghidrasql_agent.md` & installer guide `tools/ghidrasql/install-prompt.md`.
+
+### libxsql Core Engine
+- C++17 library (`tools/libxsql`) exposing binary structures as SQLite virtual tables.
+- Provides constraint pushdown, graph algorithms (dominators, SCC), and HTTP thinclient execution.
+
+---
+
 ## Triage Order
 
 Run this for every binary before PLAN:
@@ -579,6 +617,8 @@ Read these files before working a new target or when a tool-specific question co
 
 **Tool cheat sheets (load on demand):**
 - `tools/Ghidra Cheat Sheet.md`
+- `tools/IDA Pro Cheat Sheet.md`
+- `tools/SQL Binary Querying Cheat Sheet.md`
 - `tools/Reversing CLI Tools Cheat Sheet.md`
 - `tools/GDB Cheat Sheet.md`
 - `tools/x64dbg Cheat Sheet.md`

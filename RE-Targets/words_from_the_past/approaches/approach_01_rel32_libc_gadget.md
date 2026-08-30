@@ -1,7 +1,7 @@
 # Approach 01 — Five-Byte Relative Jump into Libc
 
 **Slug**: rel32_libc_gadget  
-**Status**: PENDING  
+**Status**: SOLVED  
 **Confidence**: HIGH  
 **Estimated Time**: 20 min  
 **Tier**: 2  

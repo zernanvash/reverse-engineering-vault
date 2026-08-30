@@ -1,0 +1,542 @@
+=== Handler 0 (index 0, Rva 0x2572) ===
+  0x1: ldc.i4.0 
+  0x2: call Environment.Exit
+  0x7: ret 
+
+=== Handler 1 (index 1, Rva 0x2de4) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.0 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.1 
+  0x28: ldelem.i4 
+  0x29: stelem.i4 
+  0x2a: ret 
+
+=== Handler 2 (index 2, Rva 0x2e10) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7Ptd0zzlYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.0 
+  0x21: ldloc.1 
+  0x22: stelem.i4 
+  0x23: ret 
+
+=== Handler 3 (index 3, Rva 0x2e34) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.0 
+  0x28: ldarg.0 
+  0x29: ldfld SJmS4cFHwn2kYmJi
+  0x2e: ldloc.1 
+  0x2f: ldelem.i4 
+  0x30: ldarg.0 
+  0x31: ldfld SJmS4cFHwn2kYmJi
+  0x36: ldloc.2 
+  0x37: ldelem.i4 
+  0x38: add 
+  0x39: stelem.i4 
+  0x3a: ret 
+
+=== Handler 4 (index 4, Rva 0x2e70) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.0 
+  0x28: ldarg.0 
+  0x29: ldfld SJmS4cFHwn2kYmJi
+  0x2e: ldloc.1 
+  0x2f: ldelem.i4 
+  0x30: ldarg.0 
+  0x31: ldfld SJmS4cFHwn2kYmJi
+  0x36: ldloc.2 
+  0x37: ldelem.i4 
+  0x38: sub 
+  0x39: stelem.i4 
+  0x3a: ret 
+
+=== Handler 5 (index 5, Rva 0x2eac) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.0 
+  0x28: ldarg.0 
+  0x29: ldfld SJmS4cFHwn2kYmJi
+  0x2e: ldloc.1 
+  0x2f: ldelem.i4 
+  0x30: ldarg.0 
+  0x31: ldfld SJmS4cFHwn2kYmJi
+  0x36: ldloc.2 
+  0x37: ldelem.i4 
+  0x38: mul 
+  0x39: stelem.i4 
+  0x3a: ret 
+
+=== Handler 6 (index 6, Rva 0x2ee8) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.0 
+  0x28: ldarg.0 
+  0x29: ldfld SJmS4cFHwn2kYmJi
+  0x2e: ldloc.1 
+  0x2f: ldelem.i4 
+  0x30: ldarg.0 
+  0x31: ldfld SJmS4cFHwn2kYmJi
+  0x36: ldloc.2 
+  0x37: ldelem.i4 
+  0x38: div 
+  0x39: stelem.i4 
+  0x3a: ret 
+
+=== Handler 7 (index 7, Rva 0x2f24) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.0 
+  0x28: ldarg.0 
+  0x29: ldfld SJmS4cFHwn2kYmJi
+  0x2e: ldloc.1 
+  0x2f: ldelem.i4 
+  0x30: ldarg.0 
+  0x31: ldfld SJmS4cFHwn2kYmJi
+  0x36: ldloc.2 
+  0x37: ldelem.i4 
+  0x38: xor 
+  0x39: stelem.i4 
+  0x3a: ret 
+
+=== Handler 8 (index 8, Rva 0x2f60) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld SJmS4cFHwn2kYmJi
+  0x27: ldloc.0 
+  0x28: ldarg.0 
+  0x29: ldfld SJmS4cFHwn2kYmJi
+  0x2e: ldloc.1 
+  0x2f: ldelem.i4 
+  0x30: ldarg.0 
+  0x31: ldfld SJmS4cFHwn2kYmJi
+  0x36: ldloc.2 
+  0x37: ldelem.i4 
+  0x38: and 
+  0x39: stelem.i4 
+  0x3a: ret 
+
+=== Handler 9 (index 9, Rva 0x2f9c) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.0 
+  0x21: ldarg.0 
+  0x22: ldarg.0 
+  0x23: ldfld SJmS4cFHwn2kYmJi
+  0x28: ldloc.1 
+  0x29: ldelem.i4 
+  0x2a: call aJmU7P9WymCloX23LJiCYmJi
+  0x2f: stelem.i4 
+  0x30: ret 
+
+=== Handler 10 (index 10, Rva 0x2fd0) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldarg.0 
+  0x1c: ldfld SJmS4cFHwn2kYmJi
+  0x21: ldloc.1 
+  0x22: ldelem.i4 
+  0x23: ldarg.0 
+  0x24: ldfld SJmS4cFHwn2kYmJi
+  0x29: ldloc.0 
+  0x2a: ldelem.i4 
+  0x2b: call bY6c/Nd+wmK4qk2QNt+D2GJi
+  0x30: ret 
+
+=== Handler 11 (index 11, Rva 0x3004) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7Ptd0zzlYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: ldloc.0 
+  0x15: call cImY+GJi
+  0x1a: ret 
+
+=== Handler 12 (index 12, Rva 0x3020) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7Ptd0zzlYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.0 
+  0x21: ldelem.i4 
+  0x22: brtrue 46
+  0x27: ldarg.0 
+  0x28: ldloc.1 
+  0x29: call cImY+GJi
+  0x2e: ret 
+
+=== Handler 13 (index 13, Rva 0x3050) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7Ptd0zzlYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.0 
+  0x21: ldelem.i4 
+  0x22: brfalse 46
+  0x27: ldarg.0 
+  0x28: ldloc.1 
+  0x29: call cImY+GJi
+  0x2e: ret 
+
+=== Handler 14 (index 14, Rva 0x3080) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: ldfld SJmS4cFHwn2kYmJi
+  0x19: ldloc.0 
+  0x1a: ldelem.i4 
+  0x1b: call Console.WriteLine
+  0x20: ret 
+
+=== Handler 15 (index 15, Rva 0x30a4) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld V5mY58BKYmJi
+  0x27: ldarg.0 
+  0x28: ldfld SJmS4cFHwn2kYmJi
+  0x2d: ldloc.1 
+  0x2e: ldelem.i4 
+  0x2f: call <dnfile.mdtable.MethodSpecRow object at 0x7918f172b9e0>
+  0x34: ldarg.0 
+  0x35: ldfld SJmS4cFHwn2kYmJi
+  0x3a: ldloc.2 
+  0x3b: ldelem.i4 
+  0x3c: call <dnfile.mdtable.MethodSpecRow object at 0x7918f172ba40>
+  0x41: call <dnfile.mdtable.MethodSpecRow object at 0x7918f172baa0>
+  0x46: stloc.3 
+  0x47: ldarg.0 
+  0x48: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x4d: ldloc.0 
+  0x4e: ldloc.3 
+  0x4f: call Assembly.Load
+  0x54: stelem.ref 
+  0x55: ret 
+
+=== Handler 16 (index 16, Rva 0x30fc) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: call aJmU7OBWwGakrFGrYmJi
+  0x20: stloc.2 
+  0x21: ldarg.0 
+  0x22: ldfld V5mY58BKYmJi
+  0x27: ldarg.0 
+  0x28: ldfld SJmS4cFHwn2kYmJi
+  0x2d: ldloc.1 
+  0x2e: ldelem.i4 
+  0x2f: call <dnfile.mdtable.MethodSpecRow object at 0x7918f172b9e0>
+  0x34: ldarg.0 
+  0x35: ldfld SJmS4cFHwn2kYmJi
+  0x3a: ldloc.2 
+  0x3b: ldelem.i4 
+  0x3c: call <dnfile.mdtable.MethodSpecRow object at 0x7918f172ba40>
+  0x41: call <dnfile.mdtable.MethodSpecRow object at 0x7918f172baa0>
+  0x46: stloc.3 
+  0x47: ldarg.0 
+  0x48: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x4d: ldloc.0 
+  0x4e: ldloc.3 
+  0x4f: ldnull 
+  0x50: call dpOU7GJi
+  0x55: stelem.ref 
+  0x56: ret 
+
+=== Handler 17 (index 17, Rva 0x3154) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld V5mY58BKYmJi
+  0x20: ldarg.0 
+  0x21: ldfld SJmS4cFHwn2kYmJi
+  0x26: ldloc.1 
+  0x27: ldelem.i4 
+  0x28: call aJmU7PFg032+tlNi
+  0x2d: stloc.2 
+  0x2e: ldarg.0 
+  0x2f: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x34: ldloc.0 
+  0x35: ldelem.ref 
+  0x36: isinst MemoryModule.dJ2B4cRW5nykvVm7NNJi
+  0x3b: ldloc.2 
+  0x3c: callvirt <dnfile.mdtable.MethodSpecRow object at 0x7918f172bb00>
+  0x41: ldarg.0 
+  0x42: ldflda V5mY58BKYmJi
+  0x47: ldarg.0 
+  0x48: ldfld SJmS4cFHwn2kYmJi
+  0x4d: ldc.i4.0 
+  0x4e: ldelema System.Int32
+  0x53: ldarg.0 
+  0x54: ldfld SJmS4cFHwn2kYmJi
+  0x59: ldc.i4.1 
+  0x5a: ldelema System.Int32
+  0x5f: ldarg.0 
+  0x60: ldfld SJmS4cFHwn2kYmJi
+  0x65: ldc.i4.2 
+  0x66: ldelema System.Int32
+  0x6b: callvirt Invoke
+  0x70: ret 
+
+=== Handler 18 (index 18, Rva 0x31c8) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld V5mY58BKYmJi
+  0x20: ldarg.0 
+  0x21: ldfld SJmS4cFHwn2kYmJi
+  0x26: ldloc.1 
+  0x27: ldelem.i4 
+  0x28: call aJmU7PFg032+tlNi
+  0x2d: stloc.2 
+  0x2e: ldarg.0 
+  0x2f: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x34: ldloc.0 
+  0x35: ldelem.ref 
+  0x36: isinst System.Reflection.Assembly
+  0x3b: callvirt Assembly.GetTypes
+  0x40: ldc.i4.0 
+  0x41: ldelem.ref 
+  0x42: ldloc.2 
+  0x43: callvirt Type.GetMethod
+  0x48: ldnull 
+  0x49: ldc.i4.1 
+  0x4a: newarr System.Object
+  0x4f: dup 
+  0x50: ldc.i4.0 
+  0x51: ldarg.0 
+  0x52: stelem.ref 
+  0x53: callvirt MethodBase.Invoke
+  0x58: pop 
+  0x59: ret 
+
+=== Handler 19 (index 19, Rva 0x3224) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld V5mY58BKYmJi
+  0x20: ldarg.0 
+  0x21: ldfld SJmS4cFHwn2kYmJi
+  0x26: ldloc.1 
+  0x27: ldelem.i4 
+  0x28: call aJmU7PFg032+tlNi
+  0x2d: stloc.2 
+  0x2e: ldarg.0 
+  0x2f: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x34: ldloc.0 
+  0x35: ldloc.2 
+  0x36: call fZmB28ZS02a0jlW1Lc5i
+  0x3b: stelem.ref 
+  0x3c: ret 
+
+=== Handler 20 (index 20, Rva 0x3264) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld V5mY58BKYmJi
+  0x20: ldarg.0 
+  0x21: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x26: ldloc.0 
+  0x27: ldelem.ref 
+  0x28: isinst System.String
+  0x2d: ldarg.0 
+  0x2e: ldfld SJmS4cFHwn2kYmJi
+  0x33: ldloc.1 
+  0x34: ldelem.i4 
+  0x35: call bY6c/Ndw9HulsVq+YmJi
+  0x3a: ret 
+
+=== Handler 21 (index 21, Rva 0x32a0) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.1 
+  0x21: ldarg.0 
+  0x22: ldfld SYmF7cBhwmi+q0C8Kthi
+  0x27: ldloc.0 
+  0x28: ldelem.ref 
+  0x29: call Convert.ToInt32
+  0x2e: stelem.i4 
+  0x2f: ret 
+
+=== Handler 22 (index 22, Rva 0x32d0) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld SJmS4cFHwn2kYmJi
+  0x20: ldloc.1 
+  0x21: ldelem.i4 
+  0x22: stloc.2 
+  0x23: ldarg.0 
+  0x24: ldfld V5mY58BKYmJi
+  0x29: ldarg.0 
+  0x2a: ldfld SJmS4cFHwn2kYmJi
+  0x2f: ldloc.0 
+  0x30: ldelem.i4 
+  0x31: call aJmU7PFg032+tlNi
+  0x36: call aJmU7OBW1GCiqle8YmJi
+  0x3b: stloc.3 
+  0x3c: ldloc.3 
+  0x3d: ldc.i4.0 
+  0x3e: ldarg.0 
+  0x3f: ldfld V5mY58BKYmJi
+  0x44: ldloc.2 
+  0x45: ldloc.3 
+  0x46: ldlen 
+  0x47: conv.i4 
+  0x48: call Array.Copy
+  0x4d: ldarg.0 
+  0x4e: ldfld SJmS4cFHwn2kYmJi
+  0x53: ldc.i4.0 
+  0x54: ldloc.3 
+  0x55: ldlen 
+  0x56: conv.i4 
+  0x57: stelem.i4 
+  0x58: ret 
+
+=== Handler 23 (index 23, Rva 0x332c) ===
+  0xc: ldarg.0 
+  0xd: call aJmU7OBWwGakrFGrYmJi
+  0x12: stloc.0 
+  0x13: ldarg.0 
+  0x14: call aJmU7OBWwGakrFGrYmJi
+  0x19: stloc.1 
+  0x1a: ldarg.0 
+  0x1b: ldfld V5mY58BKYmJi
+  0x20: ldarg.0 
+  0x21: ldfld SJmS4cFHwn2kYmJi
+  0x26: ldloc.0 
+  0x27: ldelema System.Int32
+  0x2c: ldstr lTE=
+  0x31: call 7e8m3ZRpDE1FAV1W
+  0x36: call Int32.ToString
+  0x3b: ldarg.0 
+  0x3c: ldfld SJmS4cFHwn2kYmJi
+  0x41: ldloc.1 
+  0x42: ldelem.i4 
+  0x43: call bY6c/Ndw9HulsVq+YmJi
+  0x48: ret 
+

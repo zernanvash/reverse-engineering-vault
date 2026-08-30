@@ -91,9 +91,10 @@ Use this when the target is a normal C/C++/Delphi/Go/Rust PE.
    - Suspicious signs: high entropy `.text`, RWX section, weird entry point, very few imports.
    - Use CFF Explorer/PPEE when you need a deeper PE header, directory, import, export, or resource view.
 
-2. **Ghidra or IDA Pro**:
+2. **Ghidra, IDA Pro, IDASQL, or ghidrasql**:
    - Find `main`, `WinMain`, dialog procedures, button handlers, and validation functions.
    - Search strings for `flag`, `serial`, `wrong`, `correct`, `GetDlgItemText`, `MessageBox`, `CreateFile`, `ReadFile`, `WriteFile`.
+   - Leverage **IDASQL** (for IDA Pro) or **ghidrasql** (for Ghidra) powered by **libxsql** to query disassemblies, xrefs, decompilation, strings, and types via standard SQL queries (e.g. `SELECT * FROM funcs WHERE size > 500`).
 
 3. **FLOSS**:
 

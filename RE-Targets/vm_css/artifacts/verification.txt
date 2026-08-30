@@ -1,0 +1,27 @@
+VERIFICATION RECORD - vm_css
+========================
+Original Artifact: /home/kaizo/gaslight/rev/handout/vm.html
+SHA256: 7fdd942d0aeece84911a01a3ca1f78d3400a8cc0090b5c9189d5a556bb29542c
+
+Static Extraction & Reconstruction:
+- Parsed 1568 memory/I/O cell definitions and reconstructed all 1536 main-memory cells (`0x0000`-`0x05ff`) into memory.bin.
+- Entry IP: 0x0100 (from CSS --IP initial-value 256).
+
+8086 Success Path Topology Analysis (0x026e - 0x02b2 in disassembly.txt):
+- 0x026e: push 0x0301 ('congrats') -> call *0x33c (prints 'congrats')
+- 0x0274: push 0x02e0 ('\n') -> call *0x33e (prints '\n')
+- 0x027c: push 0x030a ('gaslight') -> call *0x33c (prints 'gaslight')
+- 0x0284: push 0x0313 ('CTF{ch3c') -> call *0x33c (prints 'CTF{ch3c')
+- 0x028c: push 0x031c ('k_0ut_ly') -> call *0x33c (prints 'k_0ut_ly')
+- 0x0294: push 0x0325 ('ra-horse') -> call *0x33c (prints 'ra-horse')
+- 0x029c: push 0x02e5 ('!!_') -> call *0x33e (4-byte writer at *0x033e prints '!!_' followed by newline)
+- 0x02a4: push address of validated user input buffer at BP-0x0a -> call *0x33c (8-byte writer at *0x033c prints input)
+- 0x02ac: push 0x7d ('}') -> call *0x340 (putchar function prints '}')
+
+Exact Output Topology:
+- Format: `gaslightCTF{ch3ck_0ut_lyra-horse!!_<validated_input>}`
+
+Candidate Retraction & Failure Status:
+- Incomplete candidate `gaslightCTF{ch3ck_0ut_lyra-horse}` omitted `!!_` (from 0x02e5) and the 8-byte validated user input from BP-0x0a.
+- Hardcoded flag memory approach DISPROVEN: flag cannot be obtained solely from static string memory without solving input validation constraints (0x0125 - 0x026c).
+- Candidate RETRACTED. Status: FAILED.

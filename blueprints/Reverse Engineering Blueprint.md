@@ -246,7 +246,7 @@ Look for:
 
 - Detect It Easy / PE-bear / CFF Explorer for PE structure.
 - dnSpyEx or ILSpy for .NET.
-- Ghidra, IDA Free, or Cutter for native PE disassembly.
+- Ghidra, IDA Pro / Free, IDASQL, or ghidrasql (powered by libxsql) for native PE disassembly, database analysis, and SQL queries.
 - Resource Hacker for icons, dialogs, and embedded resources.
 - FLOSS for decoded stack strings when available.
 

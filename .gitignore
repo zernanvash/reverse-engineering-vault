@@ -1,0 +1,5 @@
+
+# Ignore large artifacts
+RE-Targets/awasmsafe/squashfs-root/awasmsafe
+RE-Targets/good_pineapple/artifacts/*.mp4
+RE-Targets/good_pineapple/artifacts/*.wav
